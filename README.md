@@ -1,83 +1,361 @@
-# [Judul Aplikasi Web]
+<p align="center">
+  <img src="docs/gambar/sampul.png" alt="LARAS UMKM, Laporan Arus Kas dan Analisis Usaha. Dashboard di laptop dan beranda di ponsel." width="100%">
+</p>
+
+# LARAS UMKM
 
 > AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
-**Kategori:** [A / B / C]
+**Kategori:** A, Business & Enterprise Digitalization
 
-**Tim:** [Nama Tim]
+**Status proyek:** Dalam pengembangan. Aplikasi sudah bisa dijalankan di komputer, tautan online menyusul.
 
-**Perguruan Tinggi:** [Nama Perguruan Tinggi]
+![React 19](https://img.shields.io/badge/React-19-1049c4)
+![Vite 8](https://img.shields.io/badge/Vite-8-2f80ed)
+![Node.js](https://img.shields.io/badge/Node.js-20.19%2B-0f9f8f)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-JSONB-0b3390)
+![Tes](https://img.shields.io/badge/tes-26%20lolos-0f9f8f)
 
-**Status proyek:** [Dalam pengembangan / Siap dinilai]
+**Daftar isi**
+
+1. [Ringkasan Proyek](#1-ringkasan-proyek)
+2. [Kategori Studi Kasus](#2-kategori-studi-kasus)
+3. [Fitur Utama](#3-fitur-utama)
+4. [Teknologi dan Arsitektur](#4-teknologi-yang-digunakan)
+5. [Alur Pengguna dan Cara Kerja](#5-alur-pengguna)
+6. [Menjalankan Karya](#6-menjalankan-karya)
+7. [Pengujian Fungsional](#7-pengujian-fungsional)
+8. [Tautan Karya](#8-tautan-karya)
+9. [Akun Demonstrasi](#9-akun-demonstrasi-untuk-juri)
+10. [Tim Pengembang](#10-tim-pengembang)
+11. [Lisensi dan Atribusi](#11-lisensi-dan-atribusi)
 
 ## 1. Ringkasan Proyek
 
-[Jelaskan masalah nyata yang diselesaikan, target pengguna, solusi, dan manfaat aplikasi secara ringkas dalam 1–2 paragraf.]
+LARAS UMKM adalah aplikasi web untuk usaha kecil yang menyatukan katalog produk, penjualan, pembelian, persediaan, kas, dan pelanggan. Pemilik cukup mencatat satu nota. Stok, kas, piutang, modal, dan laba ikut berubah.
+
+**Masalahnya.** Banyak usaha kecil mencatat penjualan di satu tempat, stok di tempat lain, dan mengingat harga bahan di kepala. Saat harga bahan naik, pemilik terlambat tahu produk mana yang untungnya menipis.
+
+**Jawaban LARAS.** Semua angka berasal dari satu riwayat. Ketika harga bahan berubah, LARAS menunjukkan produk mana yang marginnya turun dan berapa harga jual yang menjaga margin semula.
+
+**Untuk siapa.** Pemilik usaha makanan dan minuman, pengrajin, serta toko barang jadi yang mengelola usahanya sendiri.
+
+### Arti nama LARAS
+
+| Huruf | Kepanjangan | Perannya di aplikasi |
+| --- | --- | --- |
+| **L** | **L**aporan | Laba rugi, insight, dan cetak PDF |
+| **AR** | **Ar**us kas | Uang masuk, uang keluar, utang, dan piutang |
+| **A** | **A**nalisis | Margin, titik impas, dan dampak kenaikan harga |
+| **S** | u**S**aha | Produk, stok, pelanggan, dan legalitas |
+
+Lengkapnya **Laporan Arus Kas dan Analisis Usaha**. Dalam bahasa Indonesia, laras juga berarti serasi. Itu tujuan aplikasinya, yaitu semua catatan saling cocok.
+
+<details>
+<summary><b>Daftar singkatan dan istilah lain</b></summary>
+
+| Istilah | Arti |
+| --- | --- |
+| UMKM | Usaha Mikro, Kecil, dan Menengah |
+| HPP | Harga Pokok Penjualan, di LARAS disebut modal barang terjual |
+| Margin | Bagian dari harga jual yang menjadi untung setelah dikurangi modal |
+| FEFO | First Expired First Out, barang yang paling cepat kedaluwarsa keluar lebih dulu |
+| Titik impas | Omzet yang pas menutup semua biaya, tidak untung dan tidak rugi |
+| Piutang | Uang yang masih ada di pembeli |
+| OCR | Optical Character Recognition, membaca tulisan dari foto |
+| NIB | Nomor Induk Berusaha |
+| PPh final | Pajak Penghasilan yang dihitung dari omzet |
+| QRIS | Quick Response Code Indonesian Standard |
+| API key | Kunci akses ke layanan AI milik pengguna |
+| JSONB | Format penyimpanan data JSON di PostgreSQL |
+
+</details>
 
 ## 2. Kategori Studi Kasus
 
-Pilih **satu** kategori yang sesuai:
+**Kategori terpilih:** A, Business & Enterprise Digitalization.
 
-- **A. Business & Enterprise Digitalization:** digitalisasi proses bisnis, produk, transaksi, dan persediaan.
-- **B. Organizational Management & Governance:** pengajuan layanan, persetujuan, dan pemantauan administrasi organisasi.
-- **C. Collaborative Digital Enterprise Platform:** manajemen proyek, kolaborasi, pembagian tugas, dan ringkasan aktivitas.
-
-**Kategori terpilih:** [Tulis kategori dan alasan kesesuaiannya dengan masalah yang diangkat]
+Kategori ini meminta digitalisasi proses bisnis, produk, transaksi, dan persediaan. Keempatnya ada di LARAS dan saling terhubung, bukan menu yang berdiri sendiri.
 
 ## 3. Fitur Utama
 
 | No. | Fitur | Peran pengguna | Keterangan |
 | --- | --- | --- | --- |
-| 1 | Navigasi ke fitur utama | [Peran] | [Deskripsi] |
-| 2 | Pencarian atau penyaringan data | [Peran] | [Deskripsi] |
-| 3 | [Fitur inti kategori] | [Peran] | [Deskripsi] |
-| 4 | [Fitur tambahan] | [Peran] | [Deskripsi] |
+| 1 | Navigasi | Pemilik | Menu samping di desktop dan menu bawah di ponsel |
+| 2 | Cari atau tanya Laras | Pemilik | Mencari menu dan data, serta menjawab pertanyaan singkat |
+| 3 | Katalog produk | Pemilik | Modal dihitung dari resep bahan, upah, dan biaya lain |
+| 4 | Penjualan | Pemilik, kasir | Pilih dari katalog, tempel chat, atau foto nota. Bisa lunas, sebagian, atau belum bayar |
+| 5 | Pembelian | Pemilik | Menambah stok, memperbarui harga bahan, dan menampilkan dampaknya ke margin |
+| 6 | Persediaan | Pemilik | Riwayat barang, produksi, hitung fisik, dan masa simpan |
+| 7 | Kas, utang, dan piutang | Pemilik | Pelunasan bertahap, jatuh tempo, dan pesan pengingat |
+| 8 | Pelanggan | Pemilik, kasir | Tersambung ke nota, kas, dan piutang. Ada tempo bayar dan batas piutang |
+| 9 | Harga dan margin | Pemilik | Rancang produk baru, simulasi harga jual, dan simulasi kenaikan harga bahan |
+| 10 | Dashboard dan laporan | Pemilik | Grafik, laba rugi, insight, unduh CSV, dan cetak ke PDF |
+| 11 | Chat Laras AI | Pemilik | Tanya jawab dari catatan sendiri. Tanpa API key berjalan dalam mode statis |
+| 12 | Legalitas | Pemilik | Daftar periksa dokumen usaha beserta penjelasannya |
+| 13 | Panduan otomatis | Semua | Menuntun langkah demi langkah di halaman aslinya |
+
+Satu akun dipakai untuk satu usaha. Kolom peran menjelaskan siapa yang memakai fitur, dan LARAS belum membatasi akses per peran.
+
+### Tampilan aplikasi
+
+| Catat penjualan | Profil pelanggan |
+| --- | --- |
+| ![Halaman catat penjualan dengan pilihan produk dan nota](docs/gambar/jual.png) | ![Profil pelanggan dengan total belanja dan tagihan](docs/gambar/pelanggan.png) |
+| **Harga dan margin** | **Barang kedaluwarsa** |
+| ![Simulasi harga jual dan margin](docs/gambar/harga.png) | ![Daftar barang yang mendekati kedaluwarsa](docs/gambar/kedaluwarsa.png) |
+| **Chat Laras AI, mode statis** | **Panduan otomatis** |
+| ![Chat menjawab apa yang perlu dikerjakan minggu ini](docs/gambar/chat.png) | ![Panduan menyorot menu Penjualan dengan gelembung awan](docs/gambar/panduan.png) |
+| **Laporan** | **Legalitas** |
+| ![Laporan laba rugi](docs/gambar/laporan.png) | ![Daftar periksa dokumen usaha](docs/gambar/legalitas.png) |
+
+<p align="center">
+  <img src="docs/gambar/hp-beranda.png" alt="Beranda di ponsel" width="30%">
+  <img src="docs/gambar/hp-dashboard.png" alt="Dashboard di ponsel" width="30%">
+  <img src="docs/gambar/hp-chat.png" alt="Chat Laras AI di ponsel" width="30%">
+</p>
 
 ## 4. Teknologi yang Digunakan
 
-- Teknologi frontend: [HTML, CSS, JavaScript, dan framework bila digunakan].
-- Sumber data: [Data simulasi atau API].
-- Hosting: [Nama layanan].
+| Bagian | Teknologi |
+| --- | --- |
+| Frontend | React 19, Vite 8, CSS biasa, font Poppins, ikon Phosphor |
+| Backend | Node.js tanpa framework, pustaka `pg` |
+| Basis data | PostgreSQL untuk akun, localStorage untuk mode uji coba |
+| Baca foto | Tesseract.js di browser, atau model AI dengan API key pengguna |
+| Sumber data | Data simulasi tiga usaha contoh yang dibuat sendiri |
+| Hosting | Disiapkan untuk Vercel, belum dipublikasikan |
+
+### Arsitektur
+
+![Browser menjalankan halaman React dan aturan bisnis. Server LARAS mengurus akun, buku usaha, dan penerus AI. PostgreSQL menyimpan akun, dan penyedia AI bersifat opsional.](docs/gambar/arsitektur.png)
+
+1. **Aturan bisnis terpisah dari tampilan.** Semua hitungan ada di `src/lib/laras.js` tanpa kode React, sehingga bisa diuji langsung.
+2. **Stok dan saldo tidak pernah disimpan sebagai angka jadi.** Keduanya dijumlahkan dari riwayat barang dan riwayat uang.
+3. **Uji coba berjalan tanpa database.** Data hanya ada di browser. Akun memakai server dan PostgreSQL.
+4. **AI bersifat tambahan.** Semua fitur inti berjalan tanpa AI.
+
+### Struktur folder
+
+```text
+laras-umkm-web
+├── api/                  Pintu masuk server saat dipasang di Vercel
+├── docs/                 Dokumen panitia dan sumber gambar README
+│   ├── gambar/           Tangkapan layar dan diagram
+│   └── visual.html       Kode yang menggambar sampul, arsitektur, dan alur
+├── public/               Ikon situs
+├── server/
+│   ├── app.js            Akun, penyimpanan, dan penerus AI
+│   ├── schema.sql        Tabel PostgreSQL
+│   └── setup.js          Membuat tabel
+├── src/
+│   ├── lib/              Aturan bisnis dan data, tanpa tampilan
+│   │   ├── laras.js      Stok, kas, modal, margin, laba, dan validasi
+│   │   ├── chat.js       Pembaca chat pesanan
+│   │   ├── scan.js       Pembaca foto dan sambungan AI
+│   │   ├── jawab.js      Mode statis dan ringkasan usaha untuk AI
+│   │   └── demo.js       Data usaha contoh
+│   ├── pages/            Satu berkas untuk satu kelompok halaman
+│   ├── App.jsx           Navigasi dan pembagian halaman
+│   ├── store.jsx         Penyimpanan data di sisi browser
+│   ├── ui.jsx            Komponen bersama
+│   └── app.css           Warna, jarak, dan gaya
+├── test/                 Tes aturan bisnis dan server
+├── .env.example          Contoh pengaturan
+└── vite.config.js        Menjalankan web dan server bersama
+```
+
+### Tabel database
+
+```mermaid
+erDiagram
+  users ||--o{ sessions : memiliki
+  users ||--|| books : memiliki
+  users {
+    bigint id PK
+    text name
+    text email UK
+    text pass "hash scrypt"
+    int fails
+    timestamptz locked_until
+  }
+  sessions {
+    text token_hash PK
+    bigint user_id FK
+    timestamptz expires_at
+  }
+  books {
+    bigint user_id PK
+    jsonb data "seluruh catatan usaha"
+    int rev "nomor versi"
+  }
+```
 
 ## 5. Alur Pengguna
 
-[Jelaskan tugas pengguna, langkah interaksi, dan hasil yang terlihat.]
+### Coba dalam lima menit
+
+1. Di halaman masuk, pilih **Makanan dan minuman** pada bagian uji coba. Tidak perlu akun.
+2. Tekan **Catat penjualan**, pilih **Tempel chat** atau **Foto nota**, lalu pakai contoh yang tersedia. Periksa hasilnya dan simpan.
+3. Lihat bagian **Yang ikut berubah** pada nota. Stok, kas, dan piutang sudah menyesuaikan.
+4. Buka **Pelanggan**, klik Warung Mbak Yuni, lalu coba **Terima bayar**.
+5. Buka **Chat Laras AI** dan tanyakan "Apa yang perlu dikerjakan minggu ini?".
+6. Buka **Laporan**, lalu cetak ke PDF.
+
+Untuk mengulang, buka Pengaturan dan pilih usaha contoh pada bagian Mulai ulang.
+
+### Yang terjadi saat nota disimpan
+
+![Nota dari katalog, chat, atau foto diperiksa lalu mengubah persediaan, kas, piutang, pelanggan, dan laba.](docs/gambar/alur.png)
+
+### Saat harga bahan naik
+
+```mermaid
+flowchart LR
+  A[Catat pembelian] --> B{Harga bahan<br/>berubah?}
+  B -- Tidak --> F[Stok dan kas diperbarui]
+  B -- Ya --> C[Hitung ulang modal<br/>setiap resep]
+  C --> D[Tampilkan margin<br/>lama dan baru]
+  D --> E{Pemilik memilih}
+  E -- Sesuaikan --> G[Harga jual baru<br/>menjaga margin semula]
+  E -- Biarkan --> F
+  G --> F
+  classDef utama fill:#1049c4,color:#ffffff,stroke:#0b3390
+  classDef hasil fill:#e3eefe,color:#10244a,stroke:#2f80ed
+  class A,C,D utama
+  class F,G hasil
+```
+
+### Rumus yang dipakai
+
+| Angka | Cara menghitung |
+| --- | --- |
+| Modal produk | (Harga bahan x takaran), dijumlahkan, lalu ditambah upah dan biaya lain |
+| Margin | (Harga jual - modal) / harga jual |
+| Stok | Jumlah semua barang masuk dan keluar di riwayat |
+| Laba | Omzet - modal barang terjual + pendapatan lain - biaya, disesuaikan dengan selisih hitung fisik dan barang kedaluwarsa |
+| Titik impas | Biaya tetap / bagian omzet yang tersisa setelah modal dan biaya variabel |
+
+### Dua perangkat tidak saling menimpa
+
+```mermaid
+sequenceDiagram
+  participant L as Laptop
+  participant S as Server LARAS
+  participant P as Ponsel
+  L->>S: Simpan nota, berdasarkan versi 4
+  S-->>L: Diterima, sekarang versi 5
+  P->>S: Simpan nota, masih berdasarkan versi 4
+  S-->>P: Ditolak, data sudah berubah
+  P->>S: Muat versi terbaru
+  S-->>P: Versi 5 dari laptop
+  Note over P: Pengguna mengulang catatan terakhir
+```
+
+### Cara Chat Laras AI menjawab
+
+```mermaid
+flowchart TD
+  Q[Pertanyaan pengguna] --> M{Ada model AI<br/>tersimpan?}
+  M -- Tidak --> K[Mode statis<br/>kode mencocokkan topik]
+  K --> H[Angka dihitung<br/>dari catatan]
+  M -- Ya --> R[LARAS menghitung<br/>ringkasan usaha]
+  R --> F[Nomor telepon dan alamat<br/>tidak diikutkan]
+  F --> A[Model AI menjelaskan<br/>dan memberi saran]
+  H --> J[Jawaban dan tombol<br/>ke halaman terkait]
+  A --> J
+  classDef utama fill:#1049c4,color:#ffffff,stroke:#0b3390
+  classDef aman fill:#d9f2ee,color:#10244a,stroke:#0f9f8f
+  class Q,J utama
+  class F,H,R aman
+```
+
+Angka dihitung oleh kode, bukan oleh model, supaya AI tinggal menjelaskan. Pertanyaan soal strategi membutuhkan model AI. Model dan tingkat berpikir dipilih langsung di chat.
+
+### Keamanan
+
+1. Kata sandi disimpan sebagai hash scrypt dengan salt acak. Akun terkunci 10 menit setelah 5 kali salah.
+2. Sesi memakai cookie HttpOnly, dan yang tersimpan di database hanya hash tokennya.
+3. API key disimpan di browser pengguna. Server meneruskannya ke penyedia tanpa menyimpan, dan kunci tidak ikut di cadangan.
+4. Saat memakai model AI, ringkasan usaha termasuk nama pelanggan dikirim ke penyedia yang dipilih. Halaman chat memberi tahu hal ini.
 
 ## 6. Menjalankan Karya
 
-[Tuliskan berkas yang dibuka atau perintah instalasi dan perintah menjalankan proyek. Sertakan versi runtime jika diperlukan.]
+Perlu [Node.js](https://nodejs.org) 20.19 ke atas, atau 22.12 ke atas.
+
+```bash
+npm install
+npm run dev
+```
+
+Buka http://localhost:5173 atau alamat lain yang tampil di terminal. Mode uji coba langsung bisa dipakai.
+
+**Agar akun aktif**, siapkan PostgreSQL, salin `.env.example` menjadi `.env`, isi `DATABASE_URL`, lalu buat tabelnya.
+
+```bash
+npm run db
+```
+
+| Perintah | Kegunaan |
+| --- | --- |
+| `npm run dev` | Menjalankan web dan server di komputer |
+| `npm test` | Menjalankan semua tes. Tes server dilewati bila `.env` belum ada |
+| `npm run build` | Membuat versi siap pasang di folder `dist` |
+| `npm run preview` | Mencoba hasil build |
+
+Akun dan model AI membutuhkan server Node, jadi keduanya tidak berjalan di hosting statis.
 
 ## 7. Pengujian Fungsional
 
+Diuji pada 23 Desember 2026 di browser berbasis Chromium.
+
 | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
 | --- | --- | --- | --- |
-| Buka menu utama | Halaman tujuan tampil | [Isi] | [Lulus/Belum] |
-| Coba fitur utama | Hasil sesuai tugas pengguna | [Isi] | [Lulus/Belum] |
-| Navigasi papan ketik | Fokus dapat diikuti | [Isi] | [Lulus/Belum] |
-| Tampilan mobile | Antarmuka responsif | [Isi] | [Lulus/Belum] |
+| Buka semua menu dengan catatan kosong | Halaman tampil tanpa galat | Sesuai | Lulus |
+| Daftar, keluar, sandi salah, masuk lagi | Data tetap ada | Sesuai, sandi salah ditolak dengan pesan | Lulus |
+| Baca foto contoh nota | Barang dan harga sesuai foto | Tiga barang dan totalnya cocok | Lulus |
+| Nota melewati batas piutang | Peringatan sebelum disimpan | Sesuai | Lulus |
+| Nota dengan nama saja | Daftar pelanggan tidak bertambah | Sesuai | Lulus |
+| Buang barang kedaluwarsa dan catat produksi | Stok berubah | Sesuai | Lulus |
+| Dua perangkat menyimpan bersamaan | Perangkat kedua diberi peringatan | Sesuai | Lulus |
+| Navigasi papan ketik | Fokus dapat diikuti | Sesuai pada navigasi, pencarian, dan dialog | Lulus |
+| Tampilan mobile | Antarmuka responsif | Tidak ada halaman yang meluap pada lebar 320 dan 390 | Lulus |
+| Chat dengan model AI | Jawaban muncul bertahap | Diuji dengan penyedia tiruan, belum dengan kunci asli | Belum |
+| `npm test` | Semua lolos | 26 dari 26 | Lulus |
+
+### Batasan
+
+1. Data uji coba hanya ada di browser yang dipakai.
+2. Tesseract.js butuh internet saat pertama dipakai dan cocok untuk nota cetak. Hasil baca tetap perlu diperiksa.
+3. Jawaban AI bisa keliru.
+4. Simulasi pajak adalah perkiraan, bukan tagihan resmi.
 
 ## 8. Tautan Karya
 
-- **Website yang sudah di-deploy:** [https://...]
-- **Repository source code:** [https://github.com/...]
-- **Video demo (maksimal 3 menit):** [https://...]
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** [Tautan atau nama file]
-
-Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
+- **Website yang sudah di-deploy:** menyusul
+- **Repository source code:** https://github.com/maliefrasyahermawan-del/laras-umkm-web
+- **Video demo (maksimal 3 menit):** menyusul
+- **Dokumen ringkasan PDF (3 sampai 5 halaman):** menyusul
 
 ## 9. Akun Demonstrasi untuk Juri
 
-Jika aplikasi memerlukan login, sediakan akun demonstrasi. **Kirimkan kredensial melalui kanal pengumpulan resmi atau jalur privat panitia, bukan di README publik.**
+Tidak perlu akun. Pilih salah satu dari tiga usaha contoh di halaman masuk. Usaha, pelanggan, dan supplier di dalamnya adalah data rekaan.
 
 ## 10. Tim Pengembang
 
-Tuliskan nama anggota bila seluruhnya menyetujui publikasi informasi tersebut. Jangan mencantumkan NIM, nomor telepon, atau data identitas pribadi pada repository publik jika tidak diperlukan.
+Nama tim, perguruan tinggi, dan anggota menyusul.
 
 ## 11. Lisensi dan Atribusi
 
-[Jelaskan lisensi karya dan atribusi untuk library, ikon, aset, serta sumber pihak ketiga yang digunakan.]
+| Komponen | Lisensi |
+| --- | --- |
+| React, Vite, Phosphor Icons, pg | MIT |
+| Tesseract.js | Apache License 2.0 |
+| Poppins | SIL Open Font License 1.1 |
+
+Logo, ikon chat, dan diagram dibuat khusus untuk karya ini. Versi web ini ditulis ulang dari aplikasi mobile LARAS UMKM. Kode dan dokumentasi dikerjakan dengan bantuan Claude Code.
 
 ---
 
-**AXIS 2026**  
+**AXIS 2026**
 *Where Innovation Meets Web Technology.*

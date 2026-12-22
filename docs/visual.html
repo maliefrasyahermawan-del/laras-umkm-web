@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Sumber gambar README</title>
+<!-- Sumber gambar sampul, arsitektur, dan alur di docs/gambar. Buka lewat npm run dev di /docs/visual.html, lalu potret tiap svg. -->
+<link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-700.css">
+<style>
+  body { margin: 0; background: #fff } svg { display: block; font-family: Poppins }
+</style>
+<div id="isi"></div>
+<script type="module">
+const C = { nila: '#1049c4', tua: '#0b3390', biru: '#2f80ed', hijau: '#0f9f8f', langit: '#e3eefe', kabut: '#f4f8ff', tinta: '#10244a', tinta2: '#475c80', garis: '#b9d2f5' }
+const teks = (x, y, s, { u = 26, b = 400, w = C.tinta, a = 'start' } = {}) => `<text x="${x}" y="${y}" font-size="${u}" font-weight="${b}" fill="${w}" text-anchor="${a}">${s}</text>`
+const kotak = (x, y, w, h, judul, isi = [], o = {}) => {
+  const gelap = o.isi === 'url(#laut)' || o.gelap
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${o.isi ?? '#fff'}" stroke="${gelap ? 'none' : C.garis}" stroke-width="2"/>` +
+    teks(x + 26, y + 46, judul, { b: 600, u: 27, w: gelap ? '#fff' : C.nila }) + isi.map((s, i) => teks(x + 26, y + 84 + i * 33, s, { u: 22, w: gelap ? '#e3eefe' : C.tinta2 })).join('')
+}
+const panah = (d, o = {}) => `<path d="${d}" fill="none" stroke="${o.w ?? C.biru}" stroke-width="4" stroke-linecap="round" ${o.putus ? 'stroke-dasharray="2 12"' : ''} marker-end="url(#p)" ${o.dua ? 'marker-start="url(#p)"' : ''}/>`
+const DEF = `<defs><linearGradient id="laut" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b46cf"/><stop offset=".55" stop-color="#2a6ee2"/><stop offset="1" stop-color="#0b86b4"/></linearGradient>
+<radialGradient id="kilau" cx=".85" cy=".1" r=".8"><stop stop-color="#62bdea" stop-opacity=".75"/><stop offset="1" stop-color="#62bdea" stop-opacity="0"/></radialGradient>
+<marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="${C.biru}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`
+const svg = (id, h, isi) => `<svg id="${id}" width="1600" height="${h}" viewBox="0 0 1600 ${h}">${DEF}${isi}</svg>`
+
+const sampul = svg('sampul', 760, `<rect width="1600" height="760" fill="url(#laut)"/><rect width="1600" height="760" fill="url(#kilau)"/>
+<path d="M0 610c200-70 380-70 600 0s420 70 1000-40v190H0Z" fill="#fff" opacity=".1"/><path d="M0 670c260-60 460-40 700 10s480 40 900-40v120H0Z" fill="#fff" opacity=".12"/>
+<image href="../public/favicon.svg" x="90" y="130" width="110" height="110"/>
+${teks(90, 340, 'LARAS UMKM', { u: 70, b: 700, w: '#fff' })}
+${teks(92, 405, 'Laporan Arus Kas', { u: 36, b: 500, w: '#fff' })}${teks(92, 453, 'dan Analisis Usaha', { u: 36, b: 500, w: '#fff' })}
+${teks(92, 535, 'Sekali catat, untungnya', { u: 28, w: '#e3eefe' })}${teks(92, 575, 'langsung kelihatan.', { u: 28, w: '#e3eefe' })}
+<clipPath id="k1"><rect x="770" y="105" width="960" height="600" rx="18"/></clipPath><rect x="762" y="97" width="976" height="616" rx="24" fill="#fff" opacity=".3"/><image href="gambar/dashboard.png" x="770" y="105" width="960" height="600" clip-path="url(#k1)"/>
+<clipPath id="k2"><rect x="650" y="250" width="216" height="467" rx="24"/></clipPath><rect x="641" y="241" width="234" height="485" rx="32" fill="#fff"/><image href="gambar/hp-beranda.png" x="650" y="250" width="216" height="467" clip-path="url(#k2)"/>`)
+
+const arsitektur = svg('arsitektur', 900, `<rect width="1600" height="900" fill="${C.kabut}"/>
+<rect x="40" y="40" width="640" height="820" rx="26" fill="${C.langit}"/>${teks(76, 98, 'Browser pengguna', { u: 32, b: 600 })}
+${kotak(76, 130, 568, 128, 'Halaman React', ['Penjualan, stok, kas, pelanggan, laporan'])}
+${kotak(76, 318, 568, 160, 'Aturan bisnis, laras.js', ['Stok, saldo, modal, margin, dan laba', 'selalu dihitung ulang dari riwayat'], { isi: 'url(#laut)' })}
+${kotak(76, 538, 270, 128, 'Baca foto', ['Tesseract.js'])}${kotak(374, 538, 270, 128, 'Mode statis', ['Jawaban dari kode'])}
+${kotak(76, 710, 568, 124, 'localStorage', ['Data uji coba, API key, dan riwayat chat'])}
+${panah('M360 262V310', { dua: 1 })}${panah('M210 534V486')}${panah('M509 482V530')}
+<rect x="840" y="40" width="330" height="820" rx="26" fill="#d3e4fd"/>${teks(872, 98, 'Server LARAS', { u: 32, b: 600 })}
+${kotak(872, 130, 266, 200, 'Akun', ['Daftar, masuk,', 'sandi scrypt,', 'cookie HttpOnly'])}${kotak(872, 370, 266, 200, 'Buku usaha', ['Simpan dengan', 'nomor versi, anti', 'saling menimpa'])}${kotak(872, 610, 266, 200, 'Penerus AI', ['Kunci diteruskan,', 'tidak disimpan'])}
+${kotak(1320, 210, 240, 270, 'PostgreSQL', ['users', 'sessions', 'books (JSONB)'], { isi: 'url(#laut)' })}
+${kotak(1320, 590, 240, 240, 'Penyedia AI', ['Open Design', 'OpenCode', 'Command Code'])}
+${panah('M690 390H862', { dua: 1 })}${teks(760, 370, '/api', { u: 24, b: 600, a: 'middle', w: C.nila })}
+${panah('M1142 230C1230 230 1230 300 1310 300', { dua: 1 })}${panah('M1142 470C1230 470 1230 400 1310 400', { dua: 1 })}${panah('M1142 710H1310', { dua: 1, putus: 1 })}
+${teks(1226, 690, 'opsional', { u: 22, a: 'middle', w: C.tinta2 })}`)
+
+const hasil = [['Persediaan', 'Stok berkurang dari batch', 'yang paling dekat kedaluwarsa'], ['Kas', 'Uang yang dibayar masuk', 'ke saldo sesuai metodenya'], ['Piutang', 'Sisa yang belum dibayar', 'mendapat jatuh tempo'], ['Pelanggan', 'Riwayat, total belanja, dan', 'batas piutang diperbarui'], ['Laba dan margin', 'Modal terkunci pada nota,', 'laba langsung terhitung']]
+const alur = svg('alur', 940, `<rect width="1600" height="940" fill="${C.kabut}"/>
+${teks(60, 84, 'Satu nota, lima catatan ikut berubah', { u: 42, b: 700 })}
+${kotak(60, 190, 370, 150, 'Pilih dari katalog', ['Ketuk produk, atur jumlah'])}${kotak(60, 400, 370, 150, 'Tempel chat', ['Pesanan WhatsApp dibaca', 'menjadi daftar barang'])}${kotak(60, 610, 370, 150, 'Foto nota', ['Dibaca di perangkat', 'atau oleh model AI'])}
+${panah('M438 265C520 265 510 440 582 440')}${panah('M438 475H582')}${panah('M438 685C520 685 510 510 582 510')}
+${kotak(596, 330, 370, 290, 'Nota penjualan', ['Diperiksa dulu sebelum', 'disimpan:', 'stok cukup, harga wajar,', 'nota kembar, dan batas', 'piutang pelanggan'], { isi: 'url(#laut)' })}
+${hasil.map(([j, ...i], n) => kotak(1130, 130 + n * 158, 410, 138, j, i) + panah(`M974 475C1060 475 1040 ${199 + n * 158} 1118 ${199 + n * 158}`)).join('')}
+${teks(596, 676, 'Salah catat? Nota dibatalkan,', { u: 23, w: C.tinta2 })}${teks(596, 710, 'bukan dihapus. Stok dan kas', { u: 23, w: C.tinta2 })}${teks(596, 744, 'kembali lewat catatan balik.', { u: 23, w: C.tinta2 })}`)
+document.querySelector('#isi').innerHTML = sampul + arsitektur + alur
+</script>
+</html>
