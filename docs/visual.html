@@ -2,7 +2,7 @@
 <html lang="id">
 <meta charset="utf-8">
 <title>Sumber gambar README</title>
-<!-- Sumber gambar sampul, arsitektur, dan alur di docs/gambar. Buka lewat npm run dev di /docs/visual.html, lalu potret tiap svg. -->
+<!-- Sumber sampul dan semua diagram di docs/gambar. Buka lewat npm run dev di /docs/visual.html, lalu potret tiap svg. -->
 <link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-400.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-500.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/poppins/latin-600.css">
@@ -57,6 +57,45 @@ ${panah('M438 265C520 265 510 440 582 440')}${panah('M438 475H582')}${panah('M43
 ${kotak(596, 330, 370, 290, 'Nota penjualan', ['Diperiksa dulu sebelum', 'disimpan:', 'stok cukup, harga wajar,', 'nota kembar, dan batas', 'piutang pelanggan'], { isi: 'url(#laut)' })}
 ${hasil.map(([j, ...i], n) => kotak(1130, 130 + n * 158, 410, 138, j, i) + panah(`M974 475C1060 475 1040 ${199 + n * 158} 1118 ${199 + n * 158}`)).join('')}
 ${teks(596, 676, 'Salah catat? Nota dibatalkan,', { u: 23, w: C.tinta2 })}${teks(596, 710, 'bukan dihapus. Stok dan kas', { u: 23, w: C.tinta2 })}${teks(596, 744, 'kembali lewat catatan balik.', { u: 23, w: C.tinta2 })}`)
-document.querySelector('#isi').innerHTML = sampul + arsitektur + alur
+const latar = (h, judul) => `<rect width="1600" height="${h}" fill="${C.kabut}"/>${teks(60, 84, judul, { u: 42, b: 700 })}`
+const cabang = (x, y, s) => teks(x, y, s, { u: 24, b: 600, a: 'middle', w: C.nila })
+const laut = { isi: 'url(#laut)' }
+
+const harga = svg('harga-naik', 640, `${latar(640, 'Saat harga bahan naik')}
+${kotak(60, 170, 310, 150, 'Catat pembelian', ['Harga bahan dari nota', 'dibandingkan'])}
+${kotak(490, 170, 310, 150, 'Hitung ulang modal', ['Semua resep yang', 'memakai bahan itu'], laut)}
+${kotak(880, 170, 310, 150, 'Bandingkan margin', ['Sebelum dan sesudah,', 'untuk tiap produk'], laut)}
+${kotak(1270, 170, 270, 150, 'Pemilik memilih', ['Dicentang atau', 'dibiarkan'])}
+${panah('M378 245H480')}${cabang(428, 225, 'berubah')}${panah('M808 245H870')}${panah('M1198 245H1260')}
+${kotak(1060, 440, 480, 130, 'Harga jual disesuaikan', ['Margin semula tetap terjaga'], laut)}
+${kotak(60, 440, 480, 130, 'Stok dan kas diperbarui', ['Harga bahan baru tersimpan'])}
+${panah('M1405 328V430')}${teks(1390, 390, 'dicentang', { u: 24, b: 600, a: 'end', w: C.nila })}${panah('M1050 505H550')}
+${panah('M215 328V430')}${teks(235, 390, 'harga sama', { u: 24, b: 600, w: C.nila })}
+${panah('M1300 328C1300 400 1000 370 800 380S600 470 550 475', { putus: 1 })}${cabang(800, 362, 'dibiarkan')}`)
+
+const pesan = (y, a, b, s, putus) => panah(`M${a} ${y}H${b}`, { putus }) + teks((a + b) / 2, y - 16, s, { u: 24, a: 'middle' })
+const versi = svg('dua-perangkat', 760, `${latar(760, 'Dua perangkat tidak saling menimpa')}
+${[[240, 'Laptop'], [800, 'Server LARAS'], [1360, 'Ponsel']].map(([x, s]) => `<path d="M${x} 200V700" stroke="${C.garis}" stroke-width="4"/><rect x="${x - 150}" y="130" width="300" height="70" rx="16" fill="url(#laut)"/>${teks(x, 175, s, { u: 27, b: 600, w: '#fff', a: 'middle' })}`).join('')}
+${pesan(270, 252, 788, 'Simpan, berdasarkan versi 4')}${pesan(340, 788, 252, 'Diterima, sekarang versi 5', 1)}
+${pesan(420, 1348, 812, 'Simpan, masih berdasarkan versi 4')}${pesan(490, 788 + 24, 1348, 'Ditolak, data sudah berubah', 1)}
+${pesan(570, 1348, 812, 'Muat versi terbaru')}${pesan(640, 812, 1348, 'Versi 5 dari laptop', 1)}
+${teks(60, 735, 'Pengguna ponsel mengulang catatan terakhirnya di atas data yang benar.', { u: 24, w: C.tinta2 })}`)
+
+const jawab = svg('cara-chat', 700, `${latar(700, 'Cara Chat Laras AI menjawab')}
+${kotak(60, 300, 300, 150, 'Pertanyaan', ['Diketik atau dipilih', 'dari contoh'], laut)}
+${panah('M368 350C430 350 420 220 480 220')}${panah('M368 400C430 400 420 530 480 530')}
+${teks(400, 200, 'tanpa model', { u: 23, b: 600, a: 'middle', w: C.nila })}${teks(400, 585, 'dengan model', { u: 23, b: 600, a: 'middle', w: C.nila })}
+${kotak(490, 145, 310, 150, 'Mode statis', ['Topik dicocokkan', 'oleh kode'])}${kotak(860, 145, 310, 150, 'Hitung angka', ['Langsung dari catatan', 'di perangkat'])}
+${kotak(490, 455, 310, 150, 'Ringkas usaha', ['Angka dihitung kode,', 'tanpa nomor telepon'])}${kotak(860, 455, 310, 150, 'Model AI', ['Menjelaskan dan', 'memberi saran'])}
+${panah('M808 220H850')}${panah('M808 530H850')}
+${kotak(1240, 300, 300, 150, 'Jawaban', ['Dengan tombol ke', 'halaman terkait'], laut)}
+${panah('M1178 220C1240 220 1210 350 1230 350')}${panah('M1178 530C1240 530 1210 400 1230 400')}`)
+
+const tabel = svg('tabel', 520, `${latar(520, 'Tabel database')}
+${kotak(60, 150, 400, 300, 'sessions', ['token_hash, kunci utama', 'user_id', 'expires_at'])}
+${kotak(600, 150, 400, 330, 'users', ['id, kunci utama', 'name, email unik', 'pass, hash scrypt', 'fails, locked_until', 'created_at'], laut)}
+${kotak(1140, 150, 400, 300, 'books', ['user_id, kunci utama', 'data, JSONB seluruh catatan', 'rev, nomor versi', 'updated_at'])}
+${panah('M592 290H470')}${teks(531, 270, 'banyak', { u: 22, b: 600, a: 'middle', w: C.nila })}${panah('M1008 290H1130')}${teks(1069, 270, 'satu', { u: 22, b: 600, a: 'middle', w: C.nila })}`)
+document.querySelector('#isi').innerHTML = sampul + arsitektur + alur + harga + versi + jawab + tabel
 </script>
 </html>

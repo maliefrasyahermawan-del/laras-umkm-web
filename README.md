@@ -142,7 +142,7 @@ laras-umkm-web
 ├── api/                  Pintu masuk server saat dipasang di Vercel
 ├── docs/                 Dokumen panitia dan sumber gambar README
 │   ├── gambar/           Tangkapan layar dan diagram
-│   └── visual.html       Kode yang menggambar sampul, arsitektur, dan alur
+│   └── visual.html       Kode yang menggambar sampul dan semua diagram
 ├── public/               Ikon situs
 ├── server/
 │   ├── app.js            Akun, penyimpanan, dan penerus AI
@@ -167,29 +167,7 @@ laras-umkm-web
 
 ### Tabel database
 
-```mermaid
-erDiagram
-  users ||--o{ sessions : memiliki
-  users ||--|| books : memiliki
-  users {
-    bigint id PK
-    text name
-    text email UK
-    text pass "hash scrypt"
-    int fails
-    timestamptz locked_until
-  }
-  sessions {
-    text token_hash PK
-    bigint user_id FK
-    timestamptz expires_at
-  }
-  books {
-    bigint user_id PK
-    jsonb data "seluruh catatan usaha"
-    int rev "nomor versi"
-  }
-```
+![Tabel users terhubung ke banyak sessions dan satu books.](docs/gambar/tabel.png)
 
 ## 5. Alur Pengguna
 
@@ -210,21 +188,7 @@ Untuk mengulang, buka Pengaturan dan pilih usaha contoh pada bagian Mulai ulang.
 
 ### Saat harga bahan naik
 
-```mermaid
-flowchart LR
-  A[Catat pembelian] --> B{Harga bahan<br/>berubah?}
-  B -- Tidak --> F[Stok dan kas diperbarui]
-  B -- Ya --> C[Hitung ulang modal<br/>setiap resep]
-  C --> D[Tampilkan margin<br/>lama dan baru]
-  D --> E{Pemilik memilih}
-  E -- Sesuaikan --> G[Harga jual baru<br/>menjaga margin semula]
-  E -- Biarkan --> F
-  G --> F
-  classDef utama fill:#1049c4,color:#ffffff,stroke:#0b3390
-  classDef hasil fill:#e3eefe,color:#10244a,stroke:#2f80ed
-  class A,C,D utama
-  class F,G hasil
-```
+![Harga bahan dibandingkan, modal dan margin dihitung ulang, lalu pemilik memilih produk yang harganya disesuaikan.](docs/gambar/harga-naik.png)
 
 ### Rumus yang dipakai
 
@@ -238,37 +202,11 @@ flowchart LR
 
 ### Dua perangkat tidak saling menimpa
 
-```mermaid
-sequenceDiagram
-  participant L as Laptop
-  participant S as Server LARAS
-  participant P as Ponsel
-  L->>S: Simpan nota, berdasarkan versi 4
-  S-->>L: Diterima, sekarang versi 5
-  P->>S: Simpan nota, masih berdasarkan versi 4
-  S-->>P: Ditolak, data sudah berubah
-  P->>S: Muat versi terbaru
-  S-->>P: Versi 5 dari laptop
-  Note over P: Pengguna mengulang catatan terakhir
-```
+![Laptop menyimpan versi 5. Ponsel yang masih memakai versi 4 ditolak lalu memuat versi terbaru.](docs/gambar/dua-perangkat.png)
 
 ### Cara Chat Laras AI menjawab
 
-```mermaid
-flowchart TD
-  Q[Pertanyaan pengguna] --> M{Ada model AI<br/>tersimpan?}
-  M -- Tidak --> K[Mode statis<br/>kode mencocokkan topik]
-  K --> H[Angka dihitung<br/>dari catatan]
-  M -- Ya --> R[LARAS menghitung<br/>ringkasan usaha]
-  R --> F[Nomor telepon dan alamat<br/>tidak diikutkan]
-  F --> A[Model AI menjelaskan<br/>dan memberi saran]
-  H --> J[Jawaban dan tombol<br/>ke halaman terkait]
-  A --> J
-  classDef utama fill:#1049c4,color:#ffffff,stroke:#0b3390
-  classDef aman fill:#d9f2ee,color:#10244a,stroke:#0f9f8f
-  class Q,J utama
-  class F,H,R aman
-```
+![Tanpa model, kode menjawab dari catatan. Dengan model, ringkasan usaha dijelaskan oleh AI.](docs/gambar/cara-chat.png)
 
 Angka dihitung oleh kode, bukan oleh model, supaya AI tinggal menjelaskan. Pertanyaan soal strategi membutuhkan model AI. Model dan tingkat berpikir dipilih langsung di chat.
 
