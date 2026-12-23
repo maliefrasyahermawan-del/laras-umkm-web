@@ -69,7 +69,7 @@ function Pemutar({ auto }) {
     setN(i)
   }
   // Ditekan saat adegan masih berjalan: adegannya diselesaikan dulu supaya datanya lengkap.
-  const lanjut = () => (jalan ? setAntre(true) : akhir ? stopDemo() : ke(n + 1))
+  const lanjut = () => (jalan ? setAntre(!akhir) : akhir ? stopDemo() : ke(n + 1))
   const kembali = () => !jalan && n > 0 && ke(n - 1)
 
   useEffect(() => {
