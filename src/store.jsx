@@ -34,6 +34,8 @@ export function StoreProvider({ children }) {
   const [toast, setToast] = useState(null)
   const ref = useRef(null)
   const srv = useRef({ user: null, rev: 0, kotor: false, sibuk: false })
+  // Terisi selama demo video: keadaan asli yang dikembalikan saat demo selesai.
+  const asli = useRef(null)
   const today = now()
 
   const pakai = useCallback((next) => { ref.current = next.db; setS(next) }, [])
@@ -69,6 +71,8 @@ export function StoreProvider({ children }) {
   }, [])
 
   const commit = useCallback((next) => {
+    // Demo hanya di memori, tidak pernah ditulis ke browser atau server.
+    if (asli.current) { ref.current = next; setS((x) => ({ ...x, db: next })); return }
     if (srv.current.user) {
       srv.current.kotor = true
       ref.current = next
@@ -115,9 +119,29 @@ export function StoreProvider({ children }) {
   const lanjutCoba = useCallback(() => pakai({ ...local(), user: null, akun: s.akun }), [pakai, s.akun])
   const muatUlang = useCallback(async () => { try { const r = await api('GET', 'me'); if (r.user) pakaiAkun(r); else { srv.current.user = null; pakai({ db: null, broken: null, user: null, akun: true }) } } catch { setSync('gagal') } }, [pakai, pakaiAkun])
 
+  const kosongkanDemo = useCallback(() => {
+    ref.current = null
+    setS((x) => ({ ...x, db: null, broken: null, user: null }))
+    location.hash = '#/masuk'
+  }, [])
+  const mulaiDemo = (auto) => {
+    if (srv.current.kotor || srv.current.sibuk) return 'Perubahan terakhir belum tersimpan. Tunggu sebentar lalu coba lagi.'
+    asli.current = { s, hash: location.hash }
+    setS((x) => ({ ...x, demo: { id: Date.now(), auto } }))
+    kosongkanDemo()
+    return null
+  }
+  const stopDemo = () => {
+    const { s: lama, hash } = asli.current
+    asli.current = null
+    setToast(null)
+    pakai(lama)
+    location.hash = hash
+  }
+
   useEffect(() => {
     // Tab lain mengubah data uji coba: ikuti, supaya dua tab tidak saling menimpa.
-    const ikut = (e) => { if (!srv.current.user && ref.current && (e.key === KEY || e.key === null)) { const l = local(); ref.current = l.db; setS((x) => ({ ...x, ...l })) } }
+    const ikut = (e) => { if (!asli.current && !srv.current.user && ref.current && (e.key === KEY || e.key === null)) { const l = local(); ref.current = l.db; setS((x) => ({ ...x, ...l })) } }
     const tahan = (e) => { if (srv.current.user && (srv.current.kotor || srv.current.sibuk)) e.preventDefault() }
     addEventListener('storage', ikut)
     addEventListener('beforeunload', tahan)
@@ -131,7 +155,7 @@ export function StoreProvider({ children }) {
   }, [toast])
 
   return (
-    <Ctx.Provider value={{ ...s, sync, run, today, getDb: () => ref.current, masuk, keluar, lanjutCoba, muatUlang, adaCoba: () => local().db }}>
+    <Ctx.Provider value={{ ...s, sync, run, today, getDb: () => ref.current, masuk, keluar, lanjutCoba, muatUlang, mulaiDemo, kosongkanDemo, stopDemo, adaCoba: () => (asli.current ? null : local().db) }}>
       {children}
       <div className="toast-area" role="status">{toast && <div className="toast" key={toast.at}>{toast.message}</div>}</div>
     </Ctx.Provider>

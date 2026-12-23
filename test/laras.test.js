@@ -8,6 +8,7 @@ import { perHari, ringkas, saldoHarian } from '../src/lib/dash.js'
 import { chatAi } from '../src/lib/scan.js'
 import { TUJUAN, answer, perintahChat, ringkasUsaha } from '../src/lib/jawab.js'
 import { MODEL, pilihModel } from '../src/lib/ai-providers.js'
+import { ADEGAN, lamaBaca } from '../src/lib/adegan.js'
 import { addDays, parseQty } from '../src/lib/format.js'
 
 const T = '2026-12-22'
@@ -255,4 +256,10 @@ test('mode statis menjawab semua contoh pertanyaan, termasuk saat catatan masih 
       assert.doesNotMatch(a[1], /NaN|undefined|null|Infinity/, q)
     }
   assert.match(answer(demoDb('2026-12-23'), '2026-12-23', 'siapa yang perlu ditagih?')[1], /^Tagih Warung Mbak Yuni/)
+})
+
+test('naskah demo muat dalam 3 menit dan tiap adegan bisa diputar', () => {
+  const total = ADEGAN.reduce((s, a) => s + lamaBaca(a), 0)
+  assert.ok(total <= 172, `${total} detik`)
+  assert.ok(dapur.materials.some((m) => m.id === 'mat-ayam' && m.price === 50000))
 })

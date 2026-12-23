@@ -5,6 +5,7 @@ import {
 } from '@phosphor-icons/react'
 import { useStore } from './store.jsx'
 import { Btn, BotIkon, Dialog, Logo, download } from './ui.jsx'
+import { Naskah } from './Demo.jsx'
 import { ModePanduan, PilihPanduan, Tour } from './Tour.jsx'
 import Welcome from './pages/Welcome.jsx'
 import Home from './pages/Home.jsx'
@@ -134,6 +135,7 @@ export default function App() {
     return () => removeEventListener('keydown', key)
   }, [])
 
+  if (parts[0] === 'naskah') return <Naskah />
   if (broken) return (
     <main className="empty full">
       <h1>Data tersimpan tidak bisa dibaca</h1>

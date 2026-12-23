@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { DeviceMobile, ForkKnife, TShirt } from '@phosphor-icons/react'
 import { useStore } from '../store.jsx'
 import { Btn, Field, FormDialog, FormError, Logo } from '../ui.jsx'
+import { PutarDemo } from '../Demo.jsx'
 import { emptyDb, margin, priceForMargin, unitCost } from '../lib/laras.js'
 import { demoDb } from '../lib/demo.js'
 import { USAHA } from '../lib/demo-data.js'
@@ -126,6 +127,7 @@ export default function Welcome({ mode }) {
           {lama && <Btn className="block" onClick={() => { lanjutCoba(); location.hash = '#/beranda' }}>Lanjutkan uji coba {lama.usaha.name}</Btn>}
           <PilihUsaha onPick={(k) => (lama ? setGanti(k) : isi(k))} />
           <button type="button" className="link" onClick={() => setBaru(true)}>Mulai dari buku kosong</button>
+          <PutarDemo kind="second" className="block" />
           <FormError>{err}</FormError>
         </div>
       </section>

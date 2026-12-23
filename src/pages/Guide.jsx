@@ -1,6 +1,7 @@
 import { CheckCircle, Circle, PlayCircle } from '@phosphor-icons/react'
 import { useStore } from '../store.jsx'
 import { Btn, Page, Panel } from '../ui.jsx'
+import { PutarDemo } from '../Demo.jsx'
 
 const ISTILAH = [
   ['Omzet', 'Total penjualan sebelum dikurangi apa pun.'],
@@ -25,7 +26,7 @@ export default function Guide({ onMulai }) {
     ['Catat belanja saat harga bahan berubah', 'LARAS langsung menunjukkan produk mana yang marginnya turun.', '#/beli/baru', db.purchases.length > 0],
   ]
   return (
-    <Page title="Panduan" desc="Ikuti langkahnya sendiri, atau biarkan LARAS yang menunjukkan." actions={<Btn kind="primary" onClick={onMulai}><PlayCircle size={20} aria-hidden="true" />Mulai panduan otomatis</Btn>}>
+    <Page title="Panduan" desc="Ikuti langkahnya sendiri, atau biarkan LARAS yang menunjukkan." actions={<><PutarDemo kind="second" /><Btn kind="primary" onClick={onMulai}><PlayCircle size={20} aria-hidden="true" />Mulai panduan otomatis</Btn></>}>
       <Panel title="Langkah awal" note={`${steps.filter((s) => s[3]).length} dari ${steps.length} sudah dilakukan.`}>
         <ol className="steps">
           {steps.map(([t, d, href, done]) => (

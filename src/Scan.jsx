@@ -7,8 +7,8 @@ import { aiConfig, bacaFoto, siapkanFoto } from './lib/scan.js'
 
 /** Pilih atau ambil foto, lalu serahkan hasil bacaannya ke onRead. products diisi bila foto bisa berupa chat pesanan. */
 export function Scan({ products, contoh, onRead }) {
-  const { today } = useStore()
-  const cfg = aiConfig()
+  const { today, demo } = useStore()
+  const cfg = demo ? null : aiConfig()
   const [foto, setFoto] = useState(null)
   const [jalan, setJalan] = useState(null)
   const [err, setErr] = useState(null)

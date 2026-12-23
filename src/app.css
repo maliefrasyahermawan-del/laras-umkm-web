@@ -555,7 +555,7 @@ dialog.wide { width: min(820px, calc(100vw - 2rem)); }
 
 /* ---------- Panduan otomatis ---------- */
 .tour { position: fixed; inset: 0; z-index: 25; pointer-events: none; visibility: hidden; }
-.tour.siap { visibility: visible; }
+.tour .terlihat, .demo { visibility: visible; }
 .sorot { position: fixed; border-radius: 10px; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--biru), 0 0 0 200vmax rgb(10 42 120 / .42); }
 .awan { position: absolute; left: 0; top: 0; width: min(330px, calc(100vw - 56px)); pointer-events: auto; filter: drop-shadow(0 10px 22px rgb(10 42 120 / .35)); color: var(--tinta); }
 .awan-isi { position: relative; padding: 1.1rem 1.15rem; background: #fff; border-radius: 26px; }
@@ -575,6 +575,43 @@ dialog.wide { width: min(820px, calc(100vw - 2rem)); }
 [data-arah='bawah'] .ekor i { left: var(--kx); top: calc(100% + 27px); } [data-arah='bawah'] .ekor i + i { top: calc(100% + 39px); }
 
 .cetak { display: none; }
+.cetak header { border-bottom: 2pt solid #1049c4; padding-bottom: 6pt; margin-bottom: 10pt; }
+.cetak header h2 { font-size: 16pt; color: #1049c4; }
+.cetak h3 { font-size: 12.5pt; margin-bottom: 12pt; }
+.cetak table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.cetak caption { text-align: left; font-weight: 600; padding-bottom: 5pt; }
+.cetak th, .cetak td { border: .75pt solid #5f7aa8; padding: 3.5pt 7pt; text-align: left; }
+.cetak th { background: #dfeafd; font-weight: 600; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.cetak .num { text-align: right; white-space: nowrap; }
+.cetak .jumlah td { font-weight: 600; background: #f1f6fe; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.cetak tr, .cetak-bagian p { break-inside: avoid; }
+.cetak .jumlah { break-before: avoid; }
+.cetak-bagian p { break-before: avoid; }
+.cetak thead { display: table-header-group; }
+.cetak-bagian { margin-bottom: 16pt; }
+.cetak-bagian p { margin-top: 7pt; line-height: 1.55; text-align: justify; }
+.cetak footer { border-top: .75pt solid #5f7aa8; padding-top: 6pt; font-size: 9pt; }
+
+/* ---------- Demo video ---------- */
+html:has(.demo) { scroll-padding-top: 84px; }
+.demo { z-index: 40; pointer-events: auto; }
+.demo .sorot { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--biru), 0 0 0 200vmax rgb(10 42 120 / .16); }
+.demo .awan { width: min(300px, calc(100vw - 56px)); }
+.kursor { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; transform: translate(50vw, 60vh); transition: transform .6s var(--halus); filter: drop-shadow(0 2px 4px rgb(10 42 120 / .45)); }
+.kursor path { fill: var(--nila); stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.kursor circle { fill: var(--biru); opacity: 0; transform-origin: 4px 4px; }
+.kursor.sembunyi { opacity: 0; }
+.ketuk circle { animation: ketuk .45s ease-out; }
+@keyframes ketuk { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(7); } }
+.pratinjau .cetak { display: block; position: fixed; z-index: 30; inset: 24px auto 24px 50%; translate: -50% 0; width: min(780px, 94vw); overflow: auto; padding: 44px 52px; background: #fff; color: #000; border-radius: 4px; box-shadow: 0 0 0 100vmax rgb(10 42 120 / .55); }
+.naskah { display: block; max-width: 720px; padding: 1.25rem; }
+.naskah header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 0 1rem; background: var(--kabut); }
+.naskah header b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.naskah header small { font-size: .9rem; font-weight: 400; }
+.naskah .split { margin: .75rem 0 1rem; background: var(--biru-muda); } .naskah .split span { background: var(--nila); }
+.naskah .baca { font-size: 1.6rem; line-height: 1.55; font-weight: 500; }
+.naskah .nanti { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--garis); color: var(--tinta-2); } .naskah .nanti b { display: block; }
+.naskah ol { padding-left: 1.4rem; margin-top: 1rem; } .naskah li { margin-bottom: .9rem; } .naskah li small { margin-left: .5rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .shell { transition: grid-template-columns .42s var(--halus); }
@@ -620,20 +657,4 @@ dialog.wide { width: min(820px, calc(100vw - 2rem)); }
   .panel { border: 0; padding: 0; break-inside: avoid; }
   main#isi:has(.cetak) > .page-head { display: none; }
   .cetak { display: block; color: #000; }
-  .cetak header { border-bottom: 2pt solid #1049c4; padding-bottom: 6pt; margin-bottom: 10pt; }
-  .cetak header h2 { font-size: 16pt; color: #1049c4; }
-  .cetak h3 { font-size: 12.5pt; margin-bottom: 12pt; }
-  .cetak table { width: 100%; border-collapse: collapse; font-size: 10pt; }
-  .cetak caption { text-align: left; font-weight: 600; padding-bottom: 5pt; }
-  .cetak th, .cetak td { border: .75pt solid #5f7aa8; padding: 3.5pt 7pt; text-align: left; }
-  .cetak th { background: #dfeafd; font-weight: 600; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .cetak .num { text-align: right; white-space: nowrap; }
-  .cetak .jumlah td { font-weight: 600; background: #f1f6fe; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .cetak tr, .cetak-bagian p { break-inside: avoid; }
-  .cetak .jumlah { break-before: avoid; }
-  .cetak-bagian p { break-before: avoid; }
-  .cetak thead { display: table-header-group; }
-  .cetak-bagian { margin-bottom: 16pt; }
-  .cetak-bagian p { margin-top: 7pt; line-height: 1.55; text-align: justify; }
-  .cetak footer { border-top: .75pt solid #5f7aa8; padding-top: 6pt; font-size: 9pt; }
 }

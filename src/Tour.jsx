@@ -3,8 +3,12 @@ import { X } from '@phosphor-icons/react'
 import { Btn, Dialog } from './ui.jsx'
 import { TOURS } from './lib/tours.js'
 
-const terlihat = (sel) => [...document.querySelectorAll(sel)].find((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
-const cari = (sel) => terlihat(sel) ?? (sel.startsWith('a[href') ? terlihat('.bottom button') : undefined)
+/** sel boleh "css|Teks" untuk memilih elemen yang isinya diawali teks itu. */
+const terlihat = (sel) => {
+  const [css, teks = ''] = sel.split('|')
+  return [...document.querySelectorAll(css)].find((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && e.textContent.trim().startsWith(teks))
+}
+export const cari = (sel) => terlihat(sel) ?? (sel.startsWith('a[href') ? terlihat('.bottom button') : undefined)
 
 export function PilihPanduan({ onPick, onClose }) {
   return (
@@ -14,29 +18,11 @@ export function PilihPanduan({ onPick, onClose }) {
   )
 }
 
-/** Balon awan yang menunjuk satu elemen per langkah. Halaman tetap bisa dipakai selama panduan berjalan. */
-export function Tour({ tour, n, setN, onStop }) {
-  const { judul, langkah } = TOURS[tour]
-  const [rute, sel, teks] = langkah[n]
+/** Balon awan dan bingkai sorot yang terus mengikuti elemen sel. Dipakai panduan dan demo video. */
+export function Awan({ sel, label, kunci, children }) {
   const balon = useRef(null)
   const sorot = useRef(null)
-  const lanjut = useRef(null)
   const [siap, setSiap] = useState(false)
-  const akhir = n === langkah.length - 1
-  const maju = () => (akhir ? onStop() : setN(n + 1))
-
-  useEffect(() => { if (location.hash !== `#/${rute}`) location.hash = `#/${rute}` }, [rute, n])
-  useEffect(() => {
-    const t = setTimeout(() => { cari(sel)?.scrollIntoView({ block: 'center' }); lanjut.current?.focus({ preventScroll: true }) }, 80)
-    return () => clearTimeout(t)
-  }, [sel, n])
-  useEffect(() => {
-    const klik = (e) => { if (cari(sel)?.contains(e.target) && sel.startsWith('a[href')) maju() }
-    const tombol = (e) => e.key === 'Escape' && !document.querySelector('dialog[open]') && onStop()
-    document.addEventListener('click', klik)
-    addEventListener('keydown', tombol)
-    return () => { document.removeEventListener('click', klik); removeEventListener('keydown', tombol) }
-  })
 
   // Elemen bisa bergeser saat halaman dimuat, digulir, atau sidebar bergerak, jadi posisinya diikuti tiap bingkai.
   useLayoutEffect(() => {
@@ -44,7 +30,7 @@ export function Tour({ tour, n, setN, onStop }) {
     let lama = ''
     const ikuti = () => {
       const b = balon.current
-      const r = cari(sel)?.getBoundingClientRect()
+      const r = sel && cari(sel)?.getBoundingClientRect()
       const { innerWidth: W, innerHeight: H } = window
       const w = b.offsetWidth
       const h = b.offsetHeight
@@ -77,20 +63,48 @@ export function Tour({ tour, n, setN, onStop }) {
   }, [sel])
 
   return (
-    <div className={`tour no-print ${siap ? 'siap' : ''}`}>
+    <div className={siap ? 'terlihat' : ''}>
       <div className="sorot" ref={sorot} />
-      <section className="awan" ref={balon} role="dialog" aria-label={`Mode panduan, ${judul}`}>
+      <section className="awan" ref={balon} role="dialog" aria-label={label}>
         <span className="gumpal" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
         <span className="ekor" aria-hidden="true"><i /><i /></span>
-        <div className="awan-isi" key={n}>
-          <p aria-live="polite">{teks}</p>
-          <div className="awan-kaki">
-            <small>{n + 1} dari {langkah.length}</small>
-            {n > 0 && <Btn onClick={() => setN(n - 1)}>Kembali</Btn>}
-            <button type="button" className="btn primary" ref={lanjut} onClick={maju}>{akhir ? 'Selesai' : 'Lanjut'}</button>
-          </div>
-        </div>
+        <div className="awan-isi" key={kunci}>{children}</div>
       </section>
+    </div>
+  )
+}
+
+/** Balon awan yang menunjuk satu elemen per langkah. Halaman tetap bisa dipakai selama panduan berjalan. */
+export function Tour({ tour, n, setN, onStop }) {
+  const { judul, langkah } = TOURS[tour]
+  const [rute, sel, teks] = langkah[n]
+  const lanjut = useRef(null)
+  const akhir = n === langkah.length - 1
+  const maju = () => (akhir ? onStop() : setN(n + 1))
+
+  useEffect(() => { if (location.hash !== `#/${rute}`) location.hash = `#/${rute}` }, [rute, n])
+  useEffect(() => {
+    const t = setTimeout(() => { cari(sel)?.scrollIntoView({ block: 'center' }); lanjut.current?.focus({ preventScroll: true }) }, 80)
+    return () => clearTimeout(t)
+  }, [sel, n])
+  useEffect(() => {
+    const klik = (e) => { if (cari(sel)?.contains(e.target) && sel.startsWith('a[href')) maju() }
+    const tombol = (e) => e.key === 'Escape' && !document.querySelector('dialog[open]') && onStop()
+    document.addEventListener('click', klik)
+    addEventListener('keydown', tombol)
+    return () => { document.removeEventListener('click', klik); removeEventListener('keydown', tombol) }
+  })
+
+  return (
+    <div className="tour no-print">
+      <Awan sel={sel} label={`Mode panduan, ${judul}`} kunci={n}>
+        <p aria-live="polite">{teks}</p>
+        <div className="awan-kaki">
+          <small>{n + 1} dari {langkah.length}</small>
+          {n > 0 && <Btn onClick={() => setN(n - 1)}>Kembali</Btn>}
+          <button type="button" className="btn primary" ref={lanjut} onClick={maju}>{akhir ? 'Selesai' : 'Lanjut'}</button>
+        </div>
+      </Awan>
     </div>
   )
 }

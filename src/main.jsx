@@ -6,5 +6,6 @@ import '@fontsource/poppins/latin-700.css'
 import './app.css'
 import { StoreProvider } from './store.jsx'
 import App from './App.jsx'
+import { Demo } from './Demo.jsx'
 
-createRoot(document.getElementById('root')).render(<StoreProvider><App /></StoreProvider>)
+createRoot(document.getElementById('root')).render(<StoreProvider><App /><Demo /></StoreProvider>)

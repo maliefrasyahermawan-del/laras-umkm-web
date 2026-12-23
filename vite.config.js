@@ -13,4 +13,5 @@ async function pasang(server) {
   server.middlewares.use((req, res, next) => (req.url.startsWith('/api/') ? handle(req, res) : next()))
 }
 
-export default defineConfig({ base: './', plugins: [react(), api] })
+// Vite menolak nama host yang tidak dikenal. Ini mengizinkan alamat Cloudflare Tunnel untuk hasil build.
+export default defineConfig({ base: './', plugins: [react(), api], preview: { allowedHosts: ['.trycloudflare.com'] } })

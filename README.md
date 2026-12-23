@@ -94,6 +94,7 @@ Kategori ini meminta digitalisasi proses bisnis, produk, transaksi, dan persedia
 | 11 | Chat Laras AI | Pemilik | Tanya jawab dari catatan sendiri. Tanpa API key berjalan dalam mode statis |
 | 12 | Legalitas | Pemilik | Daftar periksa dokumen usaha beserta penjelasannya |
 | 13 | Panduan otomatis | Semua | Menuntun langkah demi langkah di halaman aslinya |
+| 14 | Demo 3 menit | Semua | Satu tombol memutar 13 adegan di halaman asli dengan data contoh sementara, lengkap dengan jendela naskah |
 
 Satu akun dipakai untuk satu usaha. Kolom peran menjelaskan siapa yang memakai fitur, dan LARAS belum membatasi akses per peran.
 
@@ -259,7 +260,7 @@ Diuji pada 23 Desember 2026 di browser berbasis Chromium.
 | Navigasi papan ketik | Fokus dapat diikuti | Sesuai pada navigasi, pencarian, dan dialog | Lulus |
 | Tampilan mobile | Antarmuka responsif | Tidak ada halaman yang meluap pada lebar 320 dan 390 | Lulus |
 | Chat dengan model AI | Jawaban muncul bertahap | Diuji dengan penyedia tiruan, belum dengan kunci asli | Belum |
-| `npm test` | Semua lolos | 26 dari 26 | Lulus |
+| `npm test` | Semua lolos | 27 dari 27 | Lulus |
 
 ### Batasan
 
