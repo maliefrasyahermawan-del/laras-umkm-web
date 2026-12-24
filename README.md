@@ -8,7 +8,11 @@
 
 **Kategori:** A, Business & Enterprise Digitalization
 
-**Status proyek:** Selesai dan online. [Buka website](https://laras-umkm.vercel.app) atau [tonton video demo](https://drive.google.com/file/d/1Mb8UGPdxkg1Id1lFJDfcAQfm9h_YeuxB/view?usp=sharing).
+**Tim:** RawrEnterprise
+
+**Perguruan Tinggi:** Telkom University
+
+**Status proyek:** Siap dinilai. [Buka website](https://laras-umkm.vercel.app) atau [tonton video demo](https://drive.google.com/file/d/1Mb8UGPdxkg1Id1lFJDfcAQfm9h_YeuxB/view?usp=sharing).
 
 ![React 19](https://img.shields.io/badge/React-19-1049c4)
 ![Vite 8](https://img.shields.io/badge/Vite-8-2f80ed)
@@ -304,7 +308,7 @@ Diuji pada 23 dan 24 Desember 2026 di browser berbasis Chromium.
 - **Website yang sudah di-deploy:** https://laras-umkm.vercel.app
 - **Repository source code:** https://github.com/maliefrasyahermawan-del/laras-umkm-web
 - **Video demo (maksimal 3 menit):** https://drive.google.com/file/d/1Mb8UGPdxkg1Id1lFJDfcAQfm9h_YeuxB/view?usp=sharing
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** dikirim lewat formulir pengumpulan resmi
+- **Dokumen ringkasan PDF (3 sampai 5 halaman):** `AXIS2026_LARAS_Ringkasan.pdf`, dikirim lewat formulir pengumpulan resmi
 
 ## 9. Akun Demonstrasi untuk Juri
 
@@ -312,7 +316,12 @@ Tidak perlu akun. Pilih salah satu dari tiga usaha contoh di halaman masuk. Usah
 
 ## 10. Tim Pengembang
 
-Nama tim, perguruan tinggi, dan anggota menyusul.
+Tim **RawrEnterprise**, Telkom University.
+
+| Nama | Program studi |
+| --- | --- |
+| Muhammad Alif Rasya Hermawan | S1 Teknik Telekomunikasi |
+| Nisa Fitriani Novianti | S1 Teknik Telekomunikasi |
 
 ## 11. Lisensi dan Atribusi
 
