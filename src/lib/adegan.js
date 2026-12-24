@@ -46,7 +46,7 @@ export const ADEGAN = [
     ['geser', '.sim', 45000, 'Coba naikkan harganya.'],
     ['tunjuk', '.pricing .figures', 'Margin dan untung langsung dihitung ulang.', 1400],
   ] },
-  { judul: 'Tagih lewat Telegram', naskah: 'Tagihan yang belum lunas terkumpul di satu tempat. Tekan Ingatkan, dan pesannya langsung terkirim ke Telegram lewat bot milik usaha.', aksi: [
+  { judul: 'Tagih lewat Telegram', tombol: 'Tekan F8 supaya Telegram ikut tampil di rekaman.', naskah: 'Tagihan yang belum lunas terkumpul di satu tempat. Tekan Ingatkan, dan pesannya langsung terkirim ke Telegram lewat bot milik usaha.', aksi: [
     ['menu', 'tagihan', 'Buka Utang dan piutang.'],
     ['tunjuk', 'main .panel', 'Siapa yang belum bayar, dan kapan jatuh temponya.', 1500],
     ['klik', 'main button|Ingatkan', 'Yang sudah lewat tempo ditagih dulu.'],
@@ -81,7 +81,7 @@ export const ADEGAN = [
     ['tunggu', '.usulan a', 8000],
     ['tunjuk', '.gelembung.agen:last-child', 'Nota dibuat. Stok dan piutang ikut berubah.', 1200],
   ] },
-  { judul: 'Laporan siap cetak', naskah: 'Laporan laba rugi tersusun sendiri dari catatan harian, lengkap dengan penjelasannya, dan siap dicetak atau disimpan sebagai PDF.', aksi: [
+  { judul: 'Laporan siap cetak', tombol: 'Tekan F2 supaya LARAS tampil penuh lagi.', naskah: 'Laporan laba rugi tersusun sendiri dari catatan harian, lengkap dengan penjelasannya, dan siap dicetak atau disimpan sebagai PDF.', aksi: [
     ['menu', 'laporan', 'Buka Laporan.'],
     ['tunjuk', '.statement.wide', 'Dari omzet sampai laba bersih.', 2000],
     ['tunjuk', '.report .stack .panel', 'Angkanya dijelaskan dengan kalimat.', 1500],

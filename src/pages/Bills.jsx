@@ -65,7 +65,7 @@ export function Remind({ bill, onClose }) {
     <Dialog title="Pesan pengingat" onClose={onClose}>
       <Field label="Isi pesan"><textarea rows="6" value={text} onChange={(e) => setText(e.target.value)} /></Field>
       {!wa && <p className="note">Isi nomor telepon di profil pelanggan supaya pesan ini bisa langsung dibuka di WhatsApp.</p>}
-      {!demo && !bot && <p className="note">Mau mengirim langsung lewat Telegram? <a className="link" href="#/pengaturan">Pasang bot di Pengaturan</a>.</p>}
+      {!demo && !bot && <p className="note">Mau mengirim langsung lewat Telegram? <a className="link" href="#/pengaturan/telegram">Pasang bot di Pengaturan</a>.</p>}
       {!demo && bot && !c && <p className="note">Simpan {doc.customer} sebagai pelanggan supaya bisa ditagih lewat Telegram.</p>}
       {!demo && bot && c && !tujuan && (c.kodeTelegram
         ? <Hubungkan bot={bot} kode={c.kodeTelegram} untuk={c.name} onChat={(telegram) => ubah({ telegram, kodeTelegram: undefined })} />

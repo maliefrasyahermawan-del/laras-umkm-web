@@ -73,7 +73,7 @@ function KunciAi() {
   )
 }
 
-export default function Settings() {
+export default function Settings({ arg }) {
   const { db, run, today, user } = useStore()
   const [f, setF] = useState(db.usaha)
   const [err, setErr] = useState(null)
@@ -105,7 +105,7 @@ export default function Settings() {
       </Panel>
       <Akun />
       <KunciAi />
-      <BotTelegram />
+      <BotTelegram langsung={arg === 'telegram'} />
       <Panel title="Cadangan data" note={user ? 'Salinan seluruh catatanmu dalam satu berkas.' : 'Data hanya ada di browser ini dan hilang bila data situs dihapus. Unduh cadangan secara berkala.'}>
         <div className="actions">
           <Btn kind="primary" onClick={backup}>Unduh cadangan</Btn>

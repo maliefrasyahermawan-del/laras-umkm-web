@@ -118,7 +118,7 @@ export default function Percakapan({ id }) {
             <FormError>{err}</FormError>
             {(!tujuan(c) || demo) && <div className="contoh" role="group" aria-label="Coba sebagai pelanggan"><span>Coba sebagai pelanggan</span>{contohPesan(db, today).map((s) => <button key={s} type="button" disabled={sibuk} onClick={() => masuk(c.id, { teks: s, uji: true })}>{s}</button>)}</div>}
             {!demo && bot && !c.telegram && (c.kodeTelegram ? <Hubungkan bot={bot} kode={c.kodeTelegram} untuk={c.name} onChat={(telegram) => ubah({ telegram, kodeTelegram: undefined })} /> : <Btn onClick={() => ubah({ kodeTelegram: kodeBaru() })}><TelegramLogo size={18} aria-hidden="true" />Hubungkan Telegram {c.name}</Btn>)}
-            {!demo && !bot && <p className="note">Untuk membalas pelanggan sungguhan, <a className="link" href="#/pengaturan">pasang bot Telegram</a>.</p>}
+            {!demo && !bot && <p className="note">Untuk membalas pelanggan sungguhan, <a className="link" href="#/pengaturan/telegram">pasang bot Telegram</a>.</p>}
             <div className="actions">
               {chat.at(-1)?.dari === 'pelanggan' && !otomatis(c) && <Btn disabled={sibuk} onClick={async () => { setSibuk(true); const r = await susun(c.id); setText(r.teks); setSibuk(false) }}><Sparkle size={18} aria-hidden="true" />Siapkan balasan</Btn>}
               <Btn disabled={sibuk} onClick={() => { const s = tawaran(db, c, today); if (s) setText(s); else setErr('Belum ada barang berstok untuk ditawarkan.') }}><TagIkon size={18} aria-hidden="true" />Tawarkan barang</Btn>

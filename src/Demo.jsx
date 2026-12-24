@@ -8,6 +8,8 @@ import { daftarAi } from './lib/scan.js'
 import { botKu } from './lib/telegram.js'
 
 const KANAL = 'laras-demo'
+/** Dibuka oleh rekam-video.ps1, jadi tombol OBS di naskah berlaku. */
+const REKAM = location.search === '?rekam'
 const jeda = (ms) => new Promise((r) => setTimeout(r, ms))
 const TOTAL = ADEGAN.reduce((s, a) => s + lamaBaca(a), 0)
 const jam = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`
@@ -216,6 +218,7 @@ export function Naskah() {
       {a ? <section aria-live="polite">
         <h1>{d.n + 1}. {a.judul}</h1>
         <div className="split" aria-hidden="true"><span style={{ width: `${Math.min(100, (lama / lamaBaca(a)) * 100)}%` }} /></div>
+        {REKAM && a.tombol && <p className="alert"><b>{a.tombol}</b></p>}
         <p className="baca">{a.naskah}</p>
         <p className="note">{d.jalan ? 'Layar masih bergerak.' : d.auto ? 'Pindah sendiri setelah waktunya habis.' : 'Layar selesai. Tekan Lanjutkan kalau kamu sudah selesai membaca.'}</p>
         {ADEGAN[d.n + 1] && <p className="nanti"><b>Berikutnya, {ADEGAN[d.n + 1].judul}</b>{ADEGAN[d.n + 1].naskah}</p>}

@@ -33,12 +33,13 @@ export async function cekBot(token) {
   return { token, username: r.username, nama: r.first_name }
 }
 /** Chat pribadi yang menekan Start dengan kode ini, atau null. Telegram menyimpan pesan masuk selama 24 jam. */
+const namaChat = (c) => [c.first_name, c.last_name].filter(Boolean).join(' ')
 const kabar = (bot) => panggil(bot.token, 'getUpdates', { offset: -100 })
 export async function cariChat(bot, kode) {
   const u = await kabar(bot)
   const m = u.findLast((x) => x.message?.chat.type === 'private' && x.message.text === `/start ${kode}`)?.message
-  return m ? { id: m.chat.id, nama: [m.chat.first_name, m.chat.last_name].filter(Boolean).join(' '), lihat: m.message_id } : null
+  return m ? { id: m.chat.id, nama: namaChat(m.chat), lihat: m.message_id } : null
 }
 /** Pesan pribadi yang masuk ke bot dalam 24 jam terakhir. */
-export const pesanMasuk = async (bot) => (await kabar(bot)).filter((x) => x.message?.chat.type === 'private').map(({ message: m }) => ({ id: m.message_id, chat: m.chat.id, at: m.date * 1000, teks: (m.text ?? m.caption ?? '').slice(0, 2000) }))
+export const pesanMasuk = async (bot) => (await kabar(bot)).filter((x) => x.message?.chat.type === 'private').map(({ message: m }) => ({ id: m.message_id, chat: m.chat.id, nama: namaChat(m.chat), at: m.date * 1000, teks: (m.text ?? m.caption ?? '').slice(0, 2000) }))
 export const kirimTelegram = (bot, chat, text) => panggil(bot.token, 'sendMessage', { chat_id: chat.id, text })
