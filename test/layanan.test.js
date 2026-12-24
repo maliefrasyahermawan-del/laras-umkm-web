@@ -25,13 +25,13 @@ test('AI dan bot bawaan: kunci tetap di server, pemakaian dibatasi, chat orang l
   const chat = (id, text) => ({ message: { message_id: id, date: 1, text, chat: { id, type: 'private', first_name: `Orang ${id}` } } })
   globalThis.fetch = async (url, o) => {
     minta = { url, ...o }
-    if (url.endsWith('/models')) return Response.json({ data: ['gpt-6-luna', 'z-ai/glm-5.3-flash', 'deepseek-v4.1-flash', 'model-mahal'].map((id) => ({ id })) })
+    if (url.endsWith('/models')) return Response.json({ data: ['gpt-6-luna', 'z-ai/glm-5.3-flash', 'muse-ember-1.1', 'deepseek-v4.1-flash', 'model-mahal'].map((id) => ({ id })) })
     if (gagal) return Response.json({ error: { message: 'kunci-server-rahasia ditolak' } }, { status: 401 })
     if (!url.includes('telegram')) return Response.json({ choices: [{ message: { content: 'siap' } }] })
     return Response.json({ ok: true, result: url.endsWith('getMe') ? { username: 'UjiBot' } : url.endsWith('getUpdates') ? [chat(1, `/start ${kode}`), chat(2, 'rahasia orang lain')] : {} })
   }
 
-  assert.deepEqual((await kirim('GET', 'me')).bawaan, { ai: { model: ['deepseek-v4.1-flash', 'z-ai/glm-5.3-flash'], nama: 'Open Design' }, bot: 'UjiBot' })
+  assert.deepEqual((await kirim('GET', 'me')).bawaan, { ai: { model: ['deepseek-v4.1-flash', 'muse-ember-1.1', 'z-ai/glm-5.3-flash'], nama: 'Open Design' }, bot: 'UjiBot' })
   const ai = { provider: 'laras', key: 'kunci-lain', model: 'model-mahal', effort: 'high', messages: [{ role: 'user', content: 'halo' }] }
   assert.equal((await kirim('POST', 'ai', ai)).text, 'siap')
   assert.equal(minta.headers.Authorization, 'Bearer kunci-server-rahasia')

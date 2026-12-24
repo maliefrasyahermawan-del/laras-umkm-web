@@ -14,7 +14,7 @@ export async function modelBawaan() {
   const p = AI[a.provider], tanda = `${a.provider} ${a.key} ${mau}`
   if (model?.tanda !== tanda) {
     model = { tanda, isi: fetch(p.daftar ?? `${p.url}/models`, { headers: { Authorization: `Bearer ${a.key}` }, signal: AbortSignal.timeout(4000) })
-      .then((r) => r.json()).then((j) => { const ada = j.data.map((x) => x.id); return mau.map((m) => pilihModel(m, ada)).filter(Boolean) }) }
+      .then((r) => r.json()).then((j) => { const ada = j.data.map((x) => x.id); return [...new Set(mau.map((m) => pilihModel(m, ada)).filter(Boolean))] }) }
   }
   try { const ada = await model.isi; if (ada.length) return ada } catch { model = undefined }
   return mau.slice(0, 1)
