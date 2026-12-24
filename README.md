@@ -259,7 +259,7 @@ npm run db
 | --- | --- |
 | `LARAS_AI_KEY` | API key dari penyedia AI. Pakai kunci yang batas biayanya sudah diatur |
 | `LARAS_AI_PROVIDER` | `opendesign` (bawaan), `opencode`, atau `commandcode` |
-| `LARAS_AI_MODEL` | Nama model, bawaannya `deepseek-v4.1-flash` |
+| `LARAS_AI_MODEL` | Opsional. Daftar model dipisah koma. Bila kosong, semua model hemat di Pengaturan ditawarkan kecuali GPT-6 Luna |
 | `LARAS_AI_HARIAN` | Batas permintaan AI per hari untuk semua orang, bawaannya 500 |
 | `LARAS_BOT_TOKEN` | Token bot Telegram dari BotFather |
 

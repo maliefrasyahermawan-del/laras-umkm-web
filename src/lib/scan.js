@@ -11,7 +11,7 @@ export function aiSendiri() {
   try { return [JSON.parse(localStorage.getItem(KEY)) ?? []].flat() } catch { return [] }
 }
 /** Semua model yang bisa dipakai. Milik pengguna didahulukan daripada yang disediakan server. */
-export const daftarAi = () => [...aiSendiri(), ...(bawaan.ai ? [{ provider: 'laras', ...bawaan.ai, effort: 'low' }] : [])]
+export const daftarAi = () => [...aiSendiri(), ...(bawaan.ai?.model ?? []).map((model) => ({ provider: 'laras', model, nama: bawaan.ai.nama, effort: 'low' }))]
 /** Model untuk membaca foto: yang pertama yang bisa melihat gambar. */
 export const aiConfig = () => daftarAi().find((c) => c.gambar !== false) ?? null
 const tulisAi = (list) => (list.length ? localStorage.setItem(KEY, JSON.stringify(list)) : localStorage.removeItem(KEY))

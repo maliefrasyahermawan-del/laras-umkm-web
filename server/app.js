@@ -7,7 +7,7 @@ import { promisify } from 'node:util'
 import pg from 'pg'
 import { parseBackup } from '../src/lib/laras.js'
 import { AI } from '../src/lib/ai-providers.js'
-import { aiBawaan, berizin, cari, dalamKuota, kirimPesan, namaBot, pengunjung, pesan, pesanSah } from './layanan.js'
+import { aiBawaan, berizin, cari, dalamKuota, kirimPesan, modelBawaan, namaBot, pengunjung, pesan, pesanSah } from './layanan.js'
 
 const scrypt = promisify(scryptCb)
 const HARI = 30
@@ -58,7 +58,8 @@ const teks = (v) => (typeof v === 'string' ? v.trim() : '')
 
 const RUTE = {
   'GET me': async (req) => {
-    const bawaan = { ai: aiBawaan() && { model: aiBawaan().model, nama: AI[aiBawaan().provider]?.nama }, bot: await namaBot() }
+    const [model, bot] = await Promise.all([aiBawaan() && modelBawaan(), namaBot()])
+    const bawaan = { ai: model && { model, nama: AI[aiBawaan().provider]?.nama }, bot }
     if (!process.env.DATABASE_URL) return { akun: false, bawaan }
     const u = await user(req)
     if (!u) return { akun: true, user: null, bawaan }
@@ -114,7 +115,8 @@ const RUTE = {
       const a = aiBawaan() ?? tolak(503, 'Asisten AI belum aktif di server ini.')
       if (b.daftar || !pesanSah(b.messages)) tolak(400, 'Permintaan ke asisten AI tidak bisa diproses.')
       if (!await dalamKuota(q, `ai ${pengunjung(req)}`, 100) || !await dalamKuota(q, 'ai semua', Number(process.env.LARAS_AI_HARIAN) || 500)) tolak(429, 'Jatah asisten AI hari ini sudah habis. Pilih Mode statis atau coba lagi besok.')
-      b = { ...a, effort: 'low', messages: b.messages, stream: b.stream }
+      const model = await modelBawaan()
+      b = { ...a, model: model.includes(b.model) ? b.model : model[0], effort: 'low', messages: b.messages, stream: b.stream }
     }
     const p = Object.hasOwn(AI, b.provider ?? '') ? AI[b.provider] : tolak(400, 'Penyedia AI tidak dikenal.')
     const key = teks(b.key)

@@ -1,8 +1,24 @@
 /** AI dan bot Telegram bawaan server. Kuncinya hanya dibaca dari variabel lingkungan dan tidak pernah dikirim ke browser. */
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
+import { AI, MODEL, pilihModel } from '../src/lib/ai-providers.js'
 
 const env = (k) => process.env[k]?.trim() || ''
-export const aiBawaan = () => (env('LARAS_AI_KEY') ? { provider: env('LARAS_AI_PROVIDER') || 'opendesign', key: env('LARAS_AI_KEY'), model: env('LARAS_AI_MODEL') || 'deepseek-v4.1-flash' } : null)
+export const aiBawaan = () => (env('LARAS_AI_KEY') ? { provider: env('LARAS_AI_PROVIDER') || 'opendesign', key: env('LARAS_AI_KEY') } : null)
+
+const TANPA = ['gpt-6-luna'] // tidak ditawarkan ke pengunjung karena memakai kunci bersama
+let model
+/** Model yang ditawarkan ke pengunjung, dengan nama persis di penyedia. Hanya yang tersedia untuk kunci server. */
+export async function modelBawaan() {
+  const a = aiBawaan()
+  const mau = env('LARAS_AI_MODEL') ? env('LARAS_AI_MODEL').split(',').map((m) => m.trim()).filter(Boolean) : MODEL.map(([m]) => m).filter((m) => !TANPA.includes(m))
+  const p = AI[a.provider], tanda = `${a.provider} ${a.key} ${mau}`
+  if (model?.tanda !== tanda) {
+    model = { tanda, isi: fetch(p.daftar ?? `${p.url}/models`, { headers: { Authorization: `Bearer ${a.key}` }, signal: AbortSignal.timeout(4000) })
+      .then((r) => r.json()).then((j) => { const ada = j.data.map((x) => x.id); return mau.map((m) => pilihModel(m, ada)).filter(Boolean) }) }
+  }
+  try { const ada = await model.isi; if (ada.length) return ada } catch { model = undefined }
+  return mau.slice(0, 1)
+}
 
 const MAX_TEKS = 60_000
 const MAX_FOTO = 2_000_000
