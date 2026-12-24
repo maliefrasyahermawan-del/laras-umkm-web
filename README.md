@@ -318,10 +318,8 @@ Tidak perlu akun. Pilih salah satu dari tiga usaha contoh di halaman masuk. Usah
 
 Tim **RawrEnterprise**, Telkom University.
 
-| Nama | Program studi |
-| --- | --- |
-| Muhammad Alif Rasya Hermawan | S1 Teknik Telekomunikasi |
-| Nisa Fitriani Novianti | S1 Teknik Telekomunikasi |
+1. Muhammad Alif Rasya Hermawan
+2. Nisa Fitriani Novianti
 
 ## 11. Lisensi dan Atribusi
 
