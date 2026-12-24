@@ -46,7 +46,7 @@ export const ADEGAN = [
     ['geser', '.sim', 45000, 'Coba naikkan harganya.'],
     ['tunjuk', '.pricing .figures', 'Margin dan untung langsung dihitung ulang.', 1400],
   ] },
-  { judul: 'Tagih lewat Telegram', tombol: 'Tekan F8 supaya Telegram ikut tampil di rekaman.', naskah: 'Tagihan yang belum lunas terkumpul di satu tempat. Tekan Ingatkan, dan pesannya langsung terkirim ke Telegram lewat bot milik usaha.', aksi: [
+  { judul: 'Tagih lewat Telegram', telegram: true, naskah: 'Tagihan yang belum lunas terkumpul di satu tempat. Tekan Ingatkan, dan pesannya langsung terkirim ke Telegram lewat bot milik usaha.', aksi: [
     ['menu', 'tagihan', 'Buka Utang dan piutang.'],
     ['tunjuk', 'main .panel', 'Siapa yang belum bayar, dan kapan jatuh temponya.', 1500],
     ['klik', 'main button|Ingatkan', 'Yang sudah lewat tempo ditagih dulu.'],
@@ -56,7 +56,7 @@ export const ADEGAN = [
     ['tunjuk', '.terkirim', 'Inilah pesan yang diterima.', 2200],
     ['klik', 'dialog .dialog-foot .primary', 'Selesai.'],
   ] },
-  { judul: 'Foto bukti bayar', naskah: 'Pelanggan membayar, lalu mengirim bukti transfer. LARAS membaca jumlah dan tanggalnya langsung di perangkat. Setelah diperiksa, kas dan sisa tagihan ikut berubah. Nota kertas juga bisa difoto.', aksi: [
+  { judul: 'Foto bukti bayar', telegram: true, naskah: 'Pelanggan membayar, lalu mengirim bukti transfer. LARAS membaca jumlah dan tanggalnya langsung di perangkat. Setelah diperiksa, kas dan sisa tagihan ikut berubah. Nota kertas juga bisa difoto.', aksi: [
     ['ke', 'tagihan'],
     ['klik', 'main button|Terima bayar', 'Terima pembayarannya.'],
     ['klik', 'dialog button|Baca foto bukti bayar', 'Baca dari foto bukti transfer.'],
@@ -67,7 +67,7 @@ export const ADEGAN = [
     ['klik', 'dialog button[type=submit]', 'Simpan pembayarannya.'],
     ['tunjuk', 'main .panel', 'Sisa tagihannya langsung berkurang.', 1200],
   ] },
-  { judul: 'Asisten pelanggan', naskah: 'Kalau pelanggan membalas, asisten Laras yang menjawab. Ia memeriksa stok, harga, dan tagihan, lalu menyiapkan pesanan. Notanya baru dibuat setelah pemilik setuju.', aksi: [
+  { judul: 'Asisten pelanggan', telegram: true, naskah: 'Kalau pelanggan membalas, asisten Laras yang menjawab. Ia memeriksa stok, harga, dan tagihan, lalu menyiapkan pesanan. Notanya baru dibuat setelah pemilik setuju.', aksi: [
     ['menu', 'pelanggan', 'Buka Pelanggan.'],
     ['klik', '.segmented a|Percakapan', 'Lihat percakapannya.'],
     ['klik', '.inbox-daftar a|Warung Mbak Yuni', 'Tagihan tadi tercatat di sini.'],
@@ -81,7 +81,7 @@ export const ADEGAN = [
     ['tunggu', '.usulan a', 8000],
     ['tunjuk', '.gelembung.agen:last-child', 'Nota dibuat. Stok dan piutang ikut berubah.', 1200],
   ] },
-  { judul: 'Laporan siap cetak', tombol: 'Tekan F2 supaya LARAS tampil penuh lagi.', naskah: 'Laporan laba rugi tersusun sendiri dari catatan harian, lengkap dengan penjelasannya, dan siap dicetak atau disimpan sebagai PDF.', aksi: [
+  { judul: 'Laporan siap cetak', naskah: 'Laporan laba rugi tersusun sendiri dari catatan harian, lengkap dengan penjelasannya, dan siap dicetak atau disimpan sebagai PDF.', aksi: [
     ['menu', 'laporan', 'Buka Laporan.'],
     ['tunjuk', '.statement.wide', 'Dari omzet sampai laba bersih.', 2000],
     ['tunjuk', '.report .stack .panel', 'Angkanya dijelaskan dengan kalimat.', 1500],
