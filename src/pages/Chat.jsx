@@ -36,7 +36,7 @@ function Teks({ isi }) {
 export default function Chat() {
   const { db, today, user, demo } = useStore()
   const kunci = `laras_chat:${demo ? 'demo' : user?.email ?? `coba ${db.usaha.name}`}`
-  const [model] = useState(() => (demo ? [] : daftarAi()))
+  const [model] = useState(daftarAi)
   const [pakai, setPakai] = useState(model.length ? 0 : -1)
   const [effort, setEffort] = useState(model[0]?.effort ?? 'low')
   const [semua, setSemua] = useState(() => (demo ? [] : baca(kunci)))

@@ -87,14 +87,15 @@ Kategori ini meminta digitalisasi proses bisnis, produk, transaksi, dan persedia
 | 4 | Penjualan | Pemilik, kasir | Pilih dari katalog, tempel chat, atau foto nota. Bisa lunas, sebagian, atau belum bayar |
 | 5 | Pembelian | Pemilik | Menambah stok, memperbarui harga bahan, dan menampilkan dampaknya ke margin |
 | 6 | Persediaan | Pemilik | Riwayat barang, produksi, hitung fisik, dan masa simpan |
-| 7 | Kas, utang, dan piutang | Pemilik | Pelunasan bertahap, jatuh tempo, dan pesan pengingat |
+| 7 | Kas, utang, dan piutang | Pemilik | Pelunasan bertahap, jatuh tempo, tagihan lewat bot Telegram, dan baca foto bukti transfer |
 | 8 | Pelanggan | Pemilik, kasir | Tersambung ke nota, kas, dan piutang. Ada tempo bayar dan batas piutang |
 | 9 | Harga dan margin | Pemilik | Rancang produk baru, simulasi harga jual, dan simulasi kenaikan harga bahan |
 | 10 | Dashboard dan laporan | Pemilik | Grafik, laba rugi, insight, unduh CSV, dan cetak ke PDF |
 | 11 | Chat Laras AI | Pemilik | Tanya jawab dari catatan sendiri. Tanpa API key berjalan dalam mode statis |
 | 12 | Legalitas | Pemilik | Daftar periksa dokumen usaha beserta penjelasannya |
 | 13 | Panduan otomatis | Semua | Menuntun langkah demi langkah di halaman aslinya |
-| 14 | Demo 3 menit | Semua | Satu tombol memutar 13 adegan di halaman asli dengan data contoh sementara, lengkap dengan jendela naskah |
+| 14 | Asisten pelanggan | Pemilik | Membalas soal stok, harga, dan tagihan di Telegram, menyusun penawaran, dan menyiapkan pesanan yang menunggu persetujuan |
+| 15 | Demo 3 menit | Semua | Satu tombol memutar 13 adegan di halaman asli dengan data contoh sementara, lengkap dengan jendela naskah |
 
 Satu akun dipakai untuk satu usaha. Kolom peran menjelaskan siapa yang memakai fitur, dan LARAS belum membatasi akses per peran.
 
@@ -124,6 +125,7 @@ Satu akun dipakai untuk satu usaha. Kolom peran menjelaskan siapa yang memakai f
 | Backend | Node.js tanpa framework, pustaka `pg` |
 | Basis data | PostgreSQL untuk akun, localStorage untuk mode uji coba |
 | Baca foto | Tesseract.js di browser, atau model AI dengan API key pengguna |
+| Pesan pelanggan | Telegram Bot API dengan bot milik pengguna, dipanggil langsung dari browser |
 | Sumber data | Data simulasi tiga usaha contoh yang dibuat sendiri |
 | Hosting | Disiapkan untuk Vercel, belum dipublikasikan |
 
@@ -154,6 +156,8 @@ laras-umkm-web
 │   │   ├── laras.js      Stok, kas, modal, margin, laba, dan validasi
 │   │   ├── chat.js       Pembaca chat pesanan
 │   │   ├── scan.js       Pembaca foto dan sambungan AI
+│   │   ├── agen.js       Asisten yang membalas pelanggan
+│   │   ├── telegram.js   Sambungan bot Telegram
 │   │   ├── jawab.js      Mode statis dan ringkasan usaha untuk AI
 │   │   └── demo.js       Data usaha contoh
 │   ├── pages/            Satu berkas untuk satu kelompok halaman
@@ -211,12 +215,24 @@ Untuk mengulang, buka Pengaturan dan pilih usaha contoh pada bagian Mulai ulang.
 
 Angka dihitung oleh kode, bukan oleh model, supaya AI tinggal menjelaskan. Pertanyaan soal strategi membutuhkan model AI. Model dan tingkat berpikir dipilih langsung di chat.
 
+### Cara asisten pelanggan bekerja
+
+1. Pasang bot dari BotFather di **Pengaturan**, lalu kirim tautan berkode ke pelanggan. Pelanggan menekan Start satu kali.
+2. Pesan pelanggan dibaca selama halaman **Percakapan** terbuka. Asisten memeriksa stok, harga, dan tagihan pelanggan itu, lalu membalas.
+3. Untuk pelanggan yang sudah tersambung, balasan otomatis mati sampai pemilik menyalakannya.
+4. Pesanan hanya berupa usulan. Nota, stok, dan piutang baru berubah setelah pemilik menekan **Setujui dan buat nota**. Harganya diambil dari katalog, bukan dari jawaban AI.
+5. Tanpa model AI, atau saat AI gagal menjawab, balasan disusun dengan aturan kata kunci.
+
+Tanpa bot pun asisten bisa dicoba lewat tombol **Coba sebagai pelanggan**.
+
 ### Keamanan
 
 1. Kata sandi disimpan sebagai hash scrypt dengan salt acak. Akun terkunci 10 menit setelah 5 kali salah.
 2. Sesi memakai cookie HttpOnly, dan yang tersimpan di database hanya hash tokennya.
 3. API key disimpan di browser pengguna. Server meneruskannya ke penyedia tanpa menyimpan, dan kunci tidak ikut di cadangan.
 4. Saat memakai model AI, ringkasan usaha termasuk nama pelanggan dikirim ke penyedia yang dipilih. Halaman chat memberi tahu hal ini.
+5. Asisten pelanggan hanya mengirim percakapan, tagihan pelanggan itu, dan katalog ke penyedia AI. Modal, kas, dan data pelanggan lain tidak ikut.
+6. Token bot Telegram disimpan di browser pengguna, tidak melewati server LARAS, dan tidak ikut di cadangan.
 
 ## 6. Menjalankan Karya
 
@@ -246,7 +262,7 @@ Akun dan model AI membutuhkan server Node, jadi keduanya tidak berjalan di hosti
 
 ## 7. Pengujian Fungsional
 
-Diuji pada 23 Desember 2026 di browser berbasis Chromium.
+Diuji pada 23 dan 24 Desember 2026 di browser berbasis Chromium.
 
 | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
 | --- | --- | --- | --- |
@@ -260,14 +276,16 @@ Diuji pada 23 Desember 2026 di browser berbasis Chromium.
 | Navigasi papan ketik | Fokus dapat diikuti | Sesuai pada navigasi, pencarian, dan dialog | Lulus |
 | Tampilan mobile | Antarmuka responsif | Tidak ada halaman yang meluap pada lebar 320 dan 390 | Lulus |
 | Chat dengan model AI | Jawaban muncul bertahap | Diuji dengan penyedia tiruan, belum dengan kunci asli | Belum |
-| `npm test` | Semua lolos | 27 dari 27 | Lulus |
+| Tagihan dan balasan lewat Telegram | Pesan sampai ke pelanggan | Diuji dengan Telegram tiruan, belum dengan bot asli | Belum |
+| `npm test` | Semua lolos | 30 dari 30 | Lulus |
 
 ### Batasan
 
 1. Data uji coba hanya ada di browser yang dipakai.
 2. Tesseract.js butuh internet saat pertama dipakai dan cocok untuk nota cetak. Hasil baca tetap perlu diperiksa.
 3. Jawaban AI bisa keliru.
-4. Simulasi pajak adalah perkiraan, bukan tagihan resmi.
+4. Asisten pelanggan bekerja selama halaman Percakapan terbuka di satu tab, belum aktif 24 jam.
+5. Simulasi pajak adalah perkiraan, bukan tagihan resmi.
 
 ## 8. Tautan Karya
 

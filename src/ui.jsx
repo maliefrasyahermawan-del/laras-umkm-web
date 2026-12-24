@@ -111,10 +111,12 @@ export const FormError = ({ children }) => <div role="alert">{children && <p cla
 
 export function Dialog({ title, onClose, children, wide }) {
   const ref = useRef(null)
+  const { demo } = useStore()
   // Layout effect: dialog harus ditutup sebelum elemennya dicabut supaya browser mengembalikan fokus ke tombol asal.
   useLayoutEffect(() => {
     const d = ref.current
-    d.showModal()
+    // Dialog modal menutupi awan dan kursor demo, jadi selama demo dibuka biasa.
+    if (demo) d.show(); else d.showModal()
     d.querySelector('input:not([type=file]), select, textarea')?.focus()
     return () => d.close()
   }, [])

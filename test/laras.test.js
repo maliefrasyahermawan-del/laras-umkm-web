@@ -3,12 +3,14 @@ import assert from 'node:assert/strict'
 import * as L from '../src/lib/laras.js'
 import { demoDb } from '../src/lib/demo.js'
 import { parseChat } from '../src/lib/chat.js'
-import { cocokkan, parseBalasan, parseNota } from '../src/lib/scan.js'
+import { cocokkan, parseBalasan, parseBukti, parseNota } from '../src/lib/scan.js'
 import { perHari, ringkas, saldoHarian } from '../src/lib/dash.js'
 import { chatAi } from '../src/lib/scan.js'
 import { TUJUAN, answer, perintahChat, ringkasUsaha } from '../src/lib/jawab.js'
 import { MODEL, pilihModel } from '../src/lib/ai-providers.js'
 import { ADEGAN, lamaBaca } from '../src/lib/adegan.js'
+import { bacaAgen, balasLokal, catatChat, contohPesan, perintahAgen, setujuiPesanan } from '../src/lib/agen.js'
+import { cariChat, cekBot, kirimTelegram } from '../src/lib/telegram.js'
 import { addDays, parseQty } from '../src/lib/format.js'
 
 const T = '2026-12-22'
@@ -260,6 +262,57 @@ test('mode statis menjawab semua contoh pertanyaan, termasuk saat catatan masih 
 
 test('naskah demo muat dalam 3 menit dan tiap adegan bisa diputar', () => {
   const total = ADEGAN.reduce((s, a) => s + lamaBaca(a), 0)
-  assert.ok(total <= 172, `${total} detik`)
+  // Sisanya untuk adegan yang gerakannya lebih lama daripada bacaannya, terutama saat menunggu AI dan pembaca foto.
+  assert.ok(total <= 145, `${total} detik`)
   assert.ok(dapur.materials.some((m) => m.id === 'mat-ayam' && m.price === 50000))
+})
+
+test('bukti transfer: jumlah tanpa biaya admin dan tanggal Indonesia', () => {
+  const t = 'gopay\nRp50.000\nTanggal 24 Des 2026\nJumlah Rp50.000\nBiaya admin Rp2.000 Gratis!\nTotal Rp50.000'
+  assert.deepEqual(parseBukti(t, '2026-12-24'), { jumlah: 50000, tgl: '2026-12-24' })
+  assert.equal(parseBukti(t, '2026-12-23').tgl, null)
+  assert.deepEqual(parseBukti('Biaya admin Rp2.500\nTotal Rp152.500\nNominal Rp150.000\n03/12/2026', '2026-12-24'), { jumlah: 150000, tgl: '2026-12-03' })
+  assert.equal(parseBukti('halo', '2026-12-24').jumlah, null)
+})
+
+test('bot Telegram: hanya chat pribadi dengan kode yang cocok yang terhubung', async (t) => {
+  const asli = globalThis.fetch
+  t.after(() => { globalThis.fetch = asli })
+  const pesan = (id, text, type = 'private') => ({ message: { message_id: id * 10, text, chat: { id, type, first_name: 'Yuni' } } })
+  let minta
+  globalThis.fetch = async (url, o) => { minta = { url, isi: Object.fromEntries(o.body) }; return Response.json(url.endsWith('getUpdates') ? { ok: true, result: [pesan(1, '/start'), pesan(2, '/start abc', 'group'), pesan(3, '/start abc'), pesan(4, '/start abcd')] } : { ok: false, error_code: 403 }) }
+  const bot = { token: '12345:tiruan' }
+  assert.deepEqual(await cariChat(bot, 'abc'), { id: 3, nama: 'Yuni', lihat: 30 })
+  assert.equal(await cariChat(bot, 'lain'), null)
+  await assert.rejects(kirimTelegram(bot, { id: 3 }, 'Halo & salam'), /belum di-Start/)
+  assert.deepEqual(minta.isi, { chat_id: '3', text: 'Halo & salam' })
+  await assert.rejects(cekBot('bukan token'), /belum benar/)
+})
+
+test('asisten pelanggan: menjawab, mengusulkan pesanan, dan tidak mengubah buku sebelum disetujui', () => {
+  const c = dapur.customers.find((x) => x.name === 'Warung Mbak Yuni')
+  const [tanya, pesan, tagihan] = contohPesan(dapur, T)
+  assert.match(balasLokal(dapur, c, tanya, T).teks, /Masih ada/)
+  const sisa = L.openBills(dapur, T).filter((b) => b.doc.customer === c.name).reduce((s, b) => s + b.sisa, 0)
+  assert.ok(sisa > 50000)
+  assert.ok(balasLokal(dapur, c, tagihan, T).teks.includes(sisa.toLocaleString('id-ID')))
+  assert.equal(balasLokal(dapur, c, 'saya sudah transfer ya', T).pemilik, true)
+  const r = balasLokal(dapur, c, pesan, T)
+  assert.equal(r.pesanan[0].qty, 3)
+  const d = catatChat(dapur, c.id, { dari: 'agen', ...r })
+  assert.equal(d.sales.length, dapur.sales.length)
+  const x = d.customers.find((y) => y.id === c.id)
+  const n = setujuiPesanan(d, x, x.chat[0], T)
+  assert.equal(stok(n, r.pesanan[0].productId), stok(d, r.pesanan[0].productId) - 3)
+  assert.equal(n.customers.find((y) => y.id === c.id).chat[0].nota, n.sales.at(-1).id)
+
+  // Harga dari AI diabaikan, barang asing atau jumlah berlebih kembali ke pemilik, dan data rahasia tidak ikut.
+  const ai = (pesanan) => bacaAgen(dapur, T, JSON.stringify({ balasan: 'Siap', pesanan }))
+  const id = r.pesanan[0].productId
+  assert.equal(ai([{ id, jumlah: 1, harga: 1 }]).pesanan[0].price, dapur.products.find((p) => p.id === id).price)
+  for (const salah of [[{ id: 'XXX', jumlah: 1 }], [{ id, jumlah: 99999 }], [{ id, jumlah: -1 }]]) assert.deepEqual([ai(salah).pesanan, ai(salah).pemilik], [null, true])
+  assert.equal(ai([]).pemilik, false)
+  assert.throws(() => bacaAgen(dapur, T, 'halo'))
+  const p = perintahAgen(dapur, c, T)
+  assert.ok(!p.includes('Kantin SMP Harapan') && !/modal|"cost"/.test(p.split('DATA:')[1]))
 })

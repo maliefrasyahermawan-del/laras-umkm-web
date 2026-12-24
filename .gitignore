@@ -1,5 +1,7 @@
 node_modules
 dist
+# Bukti transfer asli, hanya untuk video dan website. Tanpa berkas ini dipakai gambar buatan.
+public/contoh-bukti-transfer.jpg
 .env
 .env.*
 !.env.example

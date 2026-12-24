@@ -20,6 +20,7 @@ import Pricing from './pages/Pricing.jsx'
 import Reports from './pages/Reports.jsx'
 import Bills from './pages/Bills.jsx'
 import { CustomerDetail, Customers } from './pages/Customers.jsx'
+import Percakapan from './pages/Percakapan.jsx'
 import Legal from './pages/Legal.jsx'
 import Settings from './pages/Settings.jsx'
 import Guide from './pages/Guide.jsx'
@@ -44,10 +45,10 @@ export const NAV = [
     ['laporan', 'Laporan', ChartBar, 'laba rugi pajak pph cetak pdf csv'],
   ]],
   ['Administrasi', [
-    ['pelanggan', 'Pelanggan', UsersThree, 'pembeli kontak'],
+    ['pelanggan', 'Pelanggan', UsersThree, 'pembeli kontak percakapan telegram asisten balas tawarkan'],
     ['legalitas', 'Legalitas', Certificate, 'nib halal merek izin npwp'],
     ['panduan', 'Panduan', BookOpenText, 'bantuan istilah cara pakai panduan otomatis'],
-    ['pengaturan', 'Pengaturan', GearSix, 'profil usaha cadangan backup hapus data api key ai keluar akun'],
+    ['pengaturan', 'Pengaturan', GearSix, 'profil usaha cadangan backup hapus data api key ai bot telegram keluar akun'],
   ]],
 ]
 const MOBILE = ['beranda', 'jual', 'stok', 'harga']
@@ -60,7 +61,7 @@ const PAGES = {
 function route([page, arg, sub]) {
   if (page === 'jual') return !arg ? <Sales /> : arg === 'baru' ? <SaleNew pelanggan={sub} /> : <SaleDetail id={arg} />
   if (page === 'beli') return !arg ? <Purchases /> : arg === 'baru' ? <PurchaseNew /> : <PurchaseDetail id={arg} />
-  if (page === 'pelanggan') return arg ? <CustomerDetail id={arg} /> : <Customers />
+  if (page === 'pelanggan') return arg === 'chat' ? <Percakapan id={sub} /> : arg ? <CustomerDetail id={arg} /> : <Customers />
   if (page === 'produk') return !arg ? <Products /> : <ProductEdit id={arg} />
   const P = PAGES[page]
   return P ? <P arg={arg} /> : (

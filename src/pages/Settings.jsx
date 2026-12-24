@@ -6,6 +6,7 @@ import { demoDb } from '../lib/demo.js'
 import { AI, MODEL, NALAR, pilihModel } from '../lib/ai-providers.js'
 import { aiConfig, daftarAi, hapusAi, saveAi, tesAi } from '../lib/scan.js'
 import { USAHA } from '../lib/demo-data.js'
+import { BotTelegram } from '../Telegram.jsx'
 import { PilihUsaha } from './Welcome.jsx'
 
 function Akun() {
@@ -48,7 +49,7 @@ function KunciAi() {
   }
   const foto = aiConfig()
   return (
-    <Panel title="Model AI" note="Dipakai untuk membaca foto nota dan Chat Laras AI. Boleh menyimpan lebih dari satu.">
+    <Panel className="ai" title="Model AI" note="Dipakai untuk membaca foto, Chat Laras AI, dan asisten pelanggan. Boleh menyimpan lebih dari satu.">
       {semua.length > 0 && <ul className="needs model-ai">{semua.map((c) => (
         <li key={c.provider + c.model}><span>{c.model}<small>{AI[c.provider]?.nama}{c.gambar === false ? ', hanya chat' : ''}</small></span>
           {foto?.model === c.model && foto.provider === c.provider ? <Tag>Pembaca foto</Tag> : c.gambar !== false && <button type="button" className="link" onClick={() => { saveAi(c); setSemua(daftarAi()) }}>Pakai untuk foto</button>}
@@ -104,6 +105,7 @@ export default function Settings() {
       </Panel>
       <Akun />
       <KunciAi />
+      <BotTelegram />
       <Panel title="Cadangan data" note={user ? 'Salinan seluruh catatanmu dalam satu berkas.' : 'Data hanya ada di browser ini dan hilang bila data situs dihapus. Unduh cadangan secara berkala.'}>
         <div className="actions">
           <Btn kind="primary" onClick={backup}>Unduh cadangan</Btn>

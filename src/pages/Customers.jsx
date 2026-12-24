@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PencilSimple, Plus, WhatsappLogo } from '@phosphor-icons/react'
+import { ChatCircleDots, PencilSimple, Plus, WhatsappLogo } from '@phosphor-icons/react'
 import { useStore } from '../store.jsx'
 import { Btn, Empty, Field, FormDialog, Money, Page, Panel, Qty, Search, Table, Tabs, Tag } from '../ui.jsx'
 import { JENIS_PELANGGAN, gantiNamaPelanggan, openBills, profilPelanggan, removeItem, saveItem, waLink } from '../lib/laras.js'
@@ -33,6 +33,11 @@ function CustomerForm({ item, onClose }) {
   )
 }
 
+/** Pindah antara daftar pelanggan dan percakapannya. */
+export const TabPelanggan = ({ aktif }) => (
+  <nav className="segmented" aria-label="Tampilan pelanggan">{[['daftar', 'Daftar', '#/pelanggan'], ['chat', 'Percakapan', '#/pelanggan/chat']].map(([k, t, href]) => <a key={k} href={href} aria-current={k === aktif ? 'page' : undefined}>{t}</a>)}</nav>
+)
+
 export function Customers() {
   const { db, today } = useStore()
   const [q, setQ] = useState('')
@@ -42,7 +47,7 @@ export function Customers() {
     .map((c) => ({ ...c, ...profilPelanggan(db, c, today) })).filter((c) => show === 'semua' || c.sisa > 0).sort((a, b) => b.total - a.total)
   const add = <Btn kind="primary" onClick={() => setOpen(true)}><Plus size={18} weight="bold" aria-hidden="true" />Tambah pelanggan</Btn>
   return (
-    <Page title="Pelanggan" desc="Tersambung dengan penjualan, kas, dan piutang. Klik namanya untuk melihat riwayat." actions={add}>
+    <Page title="Pelanggan" desc="Tersambung dengan penjualan, kas, dan piutang. Klik namanya untuk melihat riwayat." actions={<><TabPelanggan aktif="daftar" />{add}</>}>
       <Panel>
         <div className="toolbar">
           <Search label="Cari pelanggan" value={q} onChange={setQ} />
@@ -56,7 +61,7 @@ export function Customers() {
           { label: 'Jumlah nota', num: true, cell: (c) => c.jumlah },
           { label: 'Total belanja', num: true, cell: (c) => rp(c.total) },
           { label: 'Belum dibayar', num: true, cell: (c) => (c.sisa ? <b className={c.telat ? 'bad' : ''}>{rp(c.sisa)}</b> : c.jumlah ? 'Lunas' : '-') },
-          { label: 'Tindakan', hideLabel: true, cell: (c) => <a className="link" href={`#/jual/baru/${c.id}`} aria-label={`Catat nota untuk ${c.name}`}>Catat nota</a> },
+          { label: 'Tindakan', hideLabel: true, cell: (c) => <><a className="link" href={`#/pelanggan/chat/${c.id}`} aria-label={`Chat dengan ${c.name}`}>Chat</a><a className="link" href={`#/jual/baru/${c.id}`} aria-label={`Catat nota untuk ${c.name}`}>Catat nota</a></> },
         ]} />
       </Panel>
       {open && <CustomerForm onClose={() => setOpen(false)} />}
@@ -76,6 +81,7 @@ export function CustomerDetail({ id }) {
   return (
     <Page title={c.name} desc={[c.jenis, c.alamat, c.note].filter(Boolean).join('. ')} actions={<>
       {wa && <a className="btn second" href={wa} target="_blank" rel="noreferrer"><WhatsappLogo size={18} aria-hidden="true" />WhatsApp</a>}
+      <Btn href={`#/pelanggan/chat/${c.id}`}><ChatCircleDots size={18} aria-hidden="true" />Percakapan</Btn>
       <Btn onClick={() => setDlg({ ubah: true })}><PencilSimple size={18} aria-hidden="true" />Ubah</Btn>
       <Btn kind="primary" href={`#/jual/baru/${c.id}`}>Catat penjualan</Btn>
     </>}>
