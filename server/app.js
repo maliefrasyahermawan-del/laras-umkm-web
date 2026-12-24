@@ -131,7 +131,7 @@ const RUTE = {
       r = await fetch(daftar ? p.daftar ?? `${p.url}/models` : `${p.url}/chat/completions`, {
         method: daftar ? 'GET' : 'POST', signal: AbortSignal.any([putus.signal, AbortSignal.timeout(55_000)]),
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, ...(p.sesi ? { [p.sesi]: randomBytes(16).toString('hex') } : {}) },
-        ...(daftar ? {} : { body: JSON.stringify({ model: teks(b.model), messages: b.messages, max_tokens: bersama ? 2000 : 4000, ...effort, ...(alir && { stream: true }) }) }),
+        ...(daftar ? {} : { body: JSON.stringify({ model: teks(b.model), messages: b.messages, max_tokens: 6000, ...effort, ...(alir && { stream: true }) }) }),
       })
     } catch { tolak(504, `${p.nama} tidak menjawab. Coba lagi sebentar.`) }
     if (alir && r.ok && r.headers.get('content-type')?.includes('event-stream')) {

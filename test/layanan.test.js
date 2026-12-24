@@ -35,7 +35,7 @@ test('AI dan bot bawaan: kunci tetap di server, pemakaian dibatasi, chat orang l
   const ai = { provider: 'laras', key: 'kunci-lain', model: 'model-mahal', effort: 'high', messages: [{ role: 'user', content: 'halo' }] }
   assert.equal((await kirim('POST', 'ai', ai)).text, 'siap')
   assert.equal(minta.headers.Authorization, 'Bearer kunci-server-rahasia')
-  assert.deepEqual([JSON.parse(minta.body).model, JSON.parse(minta.body).reasoning_effort, JSON.parse(minta.body).max_tokens], ['deepseek-v4.1-flash', 'low', 2000])
+  assert.deepEqual([JSON.parse(minta.body).model, JSON.parse(minta.body).reasoning_effort, JSON.parse(minta.body).max_tokens], ['deepseek-v4.1-flash', 'low', 6000])
   // Yang ditolak karena bentuknya tidak memakan jatah.
   for (const messages of [[], [{ role: 'user', content: 'x'.repeat(60_001) }], [{ role: 'user', content: [{ type: 'image_url', image_url: { url: 'https://contoh.test/a.png' } }] }]]) assert.equal((await kirim('POST', 'ai', { ...ai, messages })).status, 400)
   assert.equal((await kirim('POST', 'ai', { ...ai, daftar: true })).status, 400)
