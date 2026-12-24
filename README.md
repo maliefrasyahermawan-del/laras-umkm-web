@@ -127,7 +127,7 @@ Satu akun dipakai untuk satu usaha. Kolom peran menjelaskan siapa yang memakai f
 | Baca foto | Tesseract.js di browser, atau model AI dengan API key pengguna |
 | Pesan pelanggan | Telegram Bot API dengan bot milik pengguna dari browser, atau bot bawaan lewat server |
 | Sumber data | Data simulasi tiga usaha contoh yang dibuat sendiri |
-| Hosting | Disiapkan untuk Vercel, belum dipublikasikan |
+| Hosting | Vercel, https://laras-umkm.vercel.app |
 
 ### Arsitektur
 
@@ -301,7 +301,7 @@ Diuji pada 23 dan 24 Desember 2026 di browser berbasis Chromium.
 
 ## 8. Tautan Karya
 
-- **Website yang sudah di-deploy:** menyusul
+- **Website yang sudah di-deploy:** https://laras-umkm.vercel.app
 - **Repository source code:** https://github.com/maliefrasyahermawan-del/laras-umkm-web
 - **Video demo (maksimal 3 menit):** menyusul
 - **Dokumen ringkasan PDF (3 sampai 5 halaman):** menyusul
