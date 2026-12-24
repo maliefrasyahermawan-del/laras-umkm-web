@@ -8,7 +8,7 @@
 
 **Kategori:** A, Business & Enterprise Digitalization
 
-**Status proyek:** Dalam pengembangan. Aplikasi sudah bisa dijalankan di komputer, tautan online menyusul.
+**Status proyek:** Selesai dan online. [Buka website](https://laras-umkm.vercel.app) atau [tonton video demo](https://drive.google.com/file/d/1Mb8UGPdxkg1Id1lFJDfcAQfm9h_YeuxB/view?usp=sharing).
 
 ![React 19](https://img.shields.io/badge/React-19-1049c4)
 ![Vite 8](https://img.shields.io/badge/Vite-8-2f80ed)
@@ -287,8 +287,8 @@ Diuji pada 23 dan 24 Desember 2026 di browser berbasis Chromium.
 | Dua perangkat menyimpan bersamaan | Perangkat kedua diberi peringatan | Sesuai | Lulus |
 | Navigasi papan ketik | Fokus dapat diikuti | Sesuai pada navigasi, pencarian, dan dialog | Lulus |
 | Tampilan mobile | Antarmuka responsif | Tidak ada halaman yang meluap pada lebar 320 dan 390 | Lulus |
-| Chat dengan model AI | Jawaban muncul bertahap | Diuji dengan penyedia tiruan, belum dengan kunci asli | Belum |
-| Tagihan dan balasan lewat Telegram | Pesan sampai ke pelanggan | Diuji dengan Telegram tiruan, belum dengan bot asli | Belum |
+| Chat dengan model AI | Jawaban muncul bertahap | Lima model di website online menjawab pertanyaan usaha | Lulus |
+| Pesan lewat bot Telegram | Pesan sampai ke penerima | Pesan dari bot asli diterima di Telegram | Lulus |
 | `npm test` | Semua lolos | 31 dari 31 | Lulus |
 
 ### Batasan
@@ -303,8 +303,8 @@ Diuji pada 23 dan 24 Desember 2026 di browser berbasis Chromium.
 
 - **Website yang sudah di-deploy:** https://laras-umkm.vercel.app
 - **Repository source code:** https://github.com/maliefrasyahermawan-del/laras-umkm-web
-- **Video demo (maksimal 3 menit):** menyusul
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** menyusul
+- **Video demo (maksimal 3 menit):** https://drive.google.com/file/d/1Mb8UGPdxkg1Id1lFJDfcAQfm9h_YeuxB/view?usp=sharing
+- **Dokumen ringkasan PDF (3 sampai 5 halaman):** dikirim lewat formulir pengumpulan resmi
 
 ## 9. Akun Demonstrasi untuk Juri
 
