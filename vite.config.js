@@ -8,7 +8,7 @@ const api = {
   configurePreviewServer: pasang,
 }
 async function pasang(server) {
-  process.env.DATABASE_URL ??= loadEnv('', process.cwd(), 'DATABASE_').DATABASE_URL
+  for (const [k, v] of Object.entries(loadEnv('', process.cwd(), ['DATABASE_', 'LARAS_']))) process.env[k] ??= v
   const { handle } = await import('./server/app.js')
   server.middlewares.use((req, res, next) => (req.url.startsWith('/api/') ? handle(req, res) : next()))
 }

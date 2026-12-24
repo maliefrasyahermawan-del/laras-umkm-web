@@ -33,7 +33,7 @@ export function Scan({ bukti, products, contoh, onRead }) {
       {foto && <Btn kind="primary" onClick={baca} disabled={jalan !== null}><Sparkle size={18} aria-hidden="true" />{jalan === null ? 'Baca foto ini' : cfg ? 'Sedang dibaca AI' : jalan ? `Membaca ${Math.round(jalan * 100)}%` : 'Menyiapkan pembaca'}</Btn>}
       <FormError>{err}</FormError>
       <div role="status">{hasil && <p className={hasil.bad ? 'alert' : 'info'}>{hasil.text}</p>}</div>
-      <p className="note">{cfg ? `Foto dikirim ke ${AI[cfg.provider].nama} memakai API key milikmu.` : <>Dibaca di perangkat ini, cocok untuk {bukti ? 'tangkapan layar bukti transfer' : 'nota cetak'}. Untuk tulisan tangan, pasang API key di <a className="link" href="#/pengaturan">Pengaturan</a>.</>}</p>
+      <p className="note">{cfg ? `Foto dikirim ke ${cfg.nama ?? AI[cfg.provider]?.nama} untuk dibaca${cfg.nama ? '' : ' memakai API key milikmu'}.` : <>Dibaca di perangkat ini, cocok untuk {bukti ? 'tangkapan layar bukti transfer' : 'nota cetak'}. Untuk tulisan tangan, pasang API key di <a className="link" href="#/pengaturan">Pengaturan</a>.</>}</p>
     </div>
   )
 }

@@ -1,19 +1,22 @@
 /** Mengubah foto nota menjadi rancangan catatan: lewat model AI bila ada API key, atau OCR di perangkat bila tidak ada. */
 import { parseChat } from './chat.js'
 import { addDays, tgl as tulisTgl, toYmd } from './format.js'
+import { bawaan } from './bawaan.js'
 import { pilihModel } from './ai-providers.js'
 
 const KEY = 'laras_ai'
 const sama = (a, b) => a.provider === b.provider && a.model === b.model
-/** Semua model yang tersimpan. Yang terakhir disimpan ada di depan. */
-export function daftarAi() {
+/** Model milik pengguna yang tersimpan di browser ini. Yang terakhir disimpan ada di depan. */
+export function aiSendiri() {
   try { return [JSON.parse(localStorage.getItem(KEY)) ?? []].flat() } catch { return [] }
 }
+/** Semua model yang bisa dipakai. Milik pengguna didahulukan daripada yang disediakan server. */
+export const daftarAi = () => [...aiSendiri(), ...(bawaan.ai ? [{ provider: 'laras', ...bawaan.ai, effort: 'low' }] : [])]
 /** Model untuk membaca foto: yang pertama yang bisa melihat gambar. */
 export const aiConfig = () => daftarAi().find((c) => c.gambar !== false) ?? null
 const tulisAi = (list) => (list.length ? localStorage.setItem(KEY, JSON.stringify(list)) : localStorage.removeItem(KEY))
-export const saveAi = (cfg) => tulisAi([cfg, ...daftarAi().filter((c) => !sama(c, cfg))])
-export const hapusAi = (cfg) => tulisAi(daftarAi().filter((c) => !sama(c, cfg)))
+export const saveAi = (cfg) => tulisAi([cfg, ...aiSendiri().filter((c) => !sama(c, cfg))])
+export const hapusAi = (cfg) => tulisAi(aiSendiri().filter((c) => !sama(c, cfg)))
 
 const bigram = (s) => { const t = ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `; return Array.from({ length: t.length - 1 }, (_, i) => t.slice(i, i + 2)) }
 /** Kemiripan dua nama 0 sampai 1. Tahan satu dua huruf yang salah terbaca. */
@@ -186,15 +189,20 @@ export function parseBukti(text, today) {
   const tgl = d && bulan <= 12 ? toYmd(new Date(Number(d[3]), bulan - 1, Number(d[1]))) : null
   return { jumlah, tgl: tgl && tgl <= today && tgl > addDays(today, -366) ? tgl : null }
 }
-export async function bacaBukti(foto, { cfg, today, onProgress }) {
+/** AI bawaan bisa habis jatahnya. Fotonya lalu dibaca di perangkat, jadi pengguna tidak terhenti. */
+const cadangan = (baca) => async (foto, o) => {
+  if (o.cfg?.provider !== 'laras') return baca(foto, o)
+  try { return await baca(foto, o) } catch { return baca(foto, { ...o, cfg: null }) }
+}
+export const bacaBukti = cadangan(async (foto, { cfg, today, onProgress }) => {
   let r
   if (cfg) { const b = parseBalasan(await tanyaFoto(cfg, MINTA_BUKTI, foto), today); r = { jumlah: b.total, tgl: b.tgl } }
   else r = parseBukti(await ocr(foto, onProgress), today)
   if (!r.jumlah) throw new Error('Jumlah uangnya belum terbaca. Coba foto yang lebih jelas atau isi sendiri.')
   return r
-}
+})
 
-export async function bacaFoto(foto, { cfg, products, today, onProgress }) {
+export const bacaFoto = cadangan(async (foto, { cfg, products, today, onProgress }) => {
   if (cfg) return parseBalasan(await tanyaFoto(cfg, MINTA, foto), today)
   const text = await ocr(foto, onProgress)
   const n = parseNota(text, today)
@@ -202,7 +210,7 @@ export async function bacaFoto(foto, { cfg, products, today, onProgress }) {
   // Bukan nota berharga, mungkin tangkapan layar chat pesanan.
   const c = parseChat(text, products, today)
   return { nama: c.customer, tgl: null, total: c.statedTotal, dibayar: c.paid || null, items: c.items.map((i) => ({ nama: i.text, jumlah: i.qty, harga: i.price, pas: i.sure })) }
-}
+})
 
 /** Foto nota contoh, digambar di browser supaya fitur ini bisa langsung dicoba. */
 export function fotoContoh({ judul, nama, tgl, items }) {

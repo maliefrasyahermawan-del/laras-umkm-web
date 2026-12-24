@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { parseBackup } from './lib/laras.js'
+import { bawaan } from './lib/bawaan.js'
 import { today as now } from './lib/format.js'
 
 const KEY = 'laras_web_v2'
@@ -46,7 +47,7 @@ export function StoreProvider({ children }) {
   }, [pakai])
 
   useEffect(() => {
-    api('GET', 'me').catch(() => ({ akun: false })).then((r) => (r.user ? pakaiAkun(r) : pakai({ ...local(), user: null, akun: r.akun })))
+    api('GET', 'me').catch(() => ({ akun: false })).then((r) => { Object.assign(bawaan, r.bawaan); return r }).then((r) => (r.user ? pakaiAkun(r) : pakai({ ...local(), user: null, akun: r.akun })))
   }, [pakai, pakaiAkun])
 
   /** Kirim perubahan ke server satu per satu. Yang gagal dicoba lagi, tidak pernah dibuang diam-diam. */

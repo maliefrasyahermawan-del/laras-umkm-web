@@ -4,7 +4,7 @@ import { Btn, Field, FormDialog, FormError, Page, Panel, Tag, download } from '.
 import { emptyDb, parseBackup } from '../lib/laras.js'
 import { demoDb } from '../lib/demo.js'
 import { AI, MODEL, NALAR, pilihModel } from '../lib/ai-providers.js'
-import { aiConfig, daftarAi, hapusAi, saveAi, tesAi } from '../lib/scan.js'
+import { aiConfig, aiSendiri, hapusAi, saveAi, tesAi } from '../lib/scan.js'
 import { USAHA } from '../lib/demo-data.js'
 import { BotTelegram } from '../Telegram.jsx'
 import { PilihUsaha } from './Welcome.jsx'
@@ -24,7 +24,7 @@ function Akun() {
 }
 
 function KunciAi() {
-  const [semua, setSemua] = useState(daftarAi)
+  const [semua, setSemua] = useState(aiSendiri)
   const [f, setF] = useState({ provider: 'opendesign', key: '', model: MODEL[0][0], effort: 'low' })
   const [daftar, setDaftar] = useState([])
   const [msg, setMsg] = useState(null)
@@ -41,7 +41,7 @@ function KunciAi() {
     try {
       const cfg = await tesAi(isian)
       saveAi(cfg)
-      setSemua(daftarAi())
+      setSemua(aiSendiri())
       setF({ ...f, key: '' })
       setMsg({ text: `${cfg.model} tersimpan. ${cfg.gambar ? 'Bisa untuk membaca foto dan Chat Laras AI.' : 'Model ini tidak bisa melihat gambar, jadi hanya dipakai di Chat Laras AI.'}` })
     } catch (x) { if (x.model) { setDaftar(x.model); setF({ ...isian, model: MODEL.map(([m]) => pilihModel(m, x.model)).find(Boolean) ?? x.model[0] }) } setMsg({ bad: true, text: `Belum disimpan. ${x.message}` }) }
@@ -52,8 +52,8 @@ function KunciAi() {
     <Panel className="ai" title="Model AI" note="Dipakai untuk membaca foto, Chat Laras AI, dan asisten pelanggan. Boleh menyimpan lebih dari satu.">
       {semua.length > 0 && <ul className="needs model-ai">{semua.map((c) => (
         <li key={c.provider + c.model}><span>{c.model}<small>{AI[c.provider]?.nama}{c.gambar === false ? ', hanya chat' : ''}</small></span>
-          {foto?.model === c.model && foto.provider === c.provider ? <Tag>Pembaca foto</Tag> : c.gambar !== false && <button type="button" className="link" onClick={() => { saveAi(c); setSemua(daftarAi()) }}>Pakai untuk foto</button>}
-          <button type="button" className="link" aria-label={`Hapus ${c.model}`} onClick={() => { hapusAi(c); setSemua(daftarAi()); setMsg(null) }}>Hapus</button></li>
+          {foto?.model === c.model && foto.provider === c.provider ? <Tag>Pembaca foto</Tag> : c.gambar !== false && <button type="button" className="link" onClick={() => { saveAi(c); setSemua(aiSendiri()) }}>Pakai untuk foto</button>}
+          <button type="button" className="link" aria-label={`Hapus ${c.model}`} onClick={() => { hapusAi(c); setSemua(aiSendiri()); setMsg(null) }}>Hapus</button></li>
       ))}</ul>}
       <form onSubmit={simpan} className={semua.length ? 'sub' : ''}>
         <div className="form two">

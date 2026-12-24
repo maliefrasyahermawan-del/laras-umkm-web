@@ -28,7 +28,7 @@ export function PutarDemo({ kind = 'primary', className }) {
       <Btn kind={kind} className={className} onClick={() => setBuka(true)}><MonitorPlay size={20} aria-hidden="true" />Putar demo 3 menit</Btn>
       {buka && <Dialog title="Putar demo semua fitur" onClose={() => setBuka(false)}>
         <p>Demo memakai data contoh sementara. Catatanmu tidak disentuh dan kembali seperti semula setelah selesai.</p>
-        <p>{botKu()?.chat ? 'Adegan tagihan dan asisten mengirim pesan sungguhan ke Telegram-mu.' : 'Bot Telegram belum tersambung, jadi adegan tagihan hanya menampilkan contoh pesan.'} {daftarAi().length ? `Adegan chat dijawab ${daftarAi()[0].model} memakai kuncimu.` : 'Model AI belum dipasang, jadi adegan chat dijawab mode statis.'} Atur di <a className="link" href="#/pengaturan">Pengaturan</a>.</p>
+        <p>{botKu()?.chat ? 'Adegan tagihan dan asisten mengirim pesan sungguhan ke Telegram-mu.' : 'Bot Telegram belum tersambung, jadi adegan tagihan hanya menampilkan contoh pesan.'} {daftarAi().length ? `Adegan chat dijawab ${daftarAi()[0].model}.` : 'Model AI belum dipasang, jadi adegan chat dijawab mode statis.'} Atur di <a className="link" href="#/pengaturan">Pengaturan</a>.</p>
         <ul className="pilih">
           <li><button type="button" onClick={() => mulai(false)}><b>Aku tekan Lanjutkan</b><small>Setiap ditekan, satu adegan berjalan sendiri. Cocok sambil membaca naskah.</small></button></li>
           <li><button type="button" onClick={() => mulai(true)}><b>Jalan otomatis sampai habis</b><small>Pindah adegan mengikuti lama membaca, sekitar {jam(TOTAL * 1000)}.</small></button></li>

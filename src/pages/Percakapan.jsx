@@ -54,7 +54,7 @@ export default function Percakapan({ id }) {
 
   const kini = useRef(null)
   kini.current = async (batal) => {
-    for (const m of await pesanMasuk(bot)) {
+    for (const m of await pesanMasuk(bot, demo ? [bot.chat] : getDb().customers.flatMap((y) => y.telegram ?? []))) {
       if (batal()) return
       const x = demo ? (m.chat === bot.chat?.id && m.at >= demo.id ? cari(c.id) : null) : getDb().customers.find((y) => y.telegram?.id === m.chat)
       if (!x || m.id <= (x.tgLihat ?? x.telegram?.lihat ?? 0) || m.teks.startsWith('/start')) continue

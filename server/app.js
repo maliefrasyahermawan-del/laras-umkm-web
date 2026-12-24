@@ -7,6 +7,7 @@ import { promisify } from 'node:util'
 import pg from 'pg'
 import { parseBackup } from '../src/lib/laras.js'
 import { AI } from '../src/lib/ai-providers.js'
+import { aiBawaan, berizin, cari, dalamKuota, kirimPesan, namaBot, pengunjung, pesan, pesanSah } from './layanan.js'
 
 const scrypt = promisify(scryptCb)
 const HARI = 30
@@ -57,11 +58,12 @@ const teks = (v) => (typeof v === 'string' ? v.trim() : '')
 
 const RUTE = {
   'GET me': async (req) => {
-    if (!process.env.DATABASE_URL) return { akun: false }
+    const bawaan = { ai: aiBawaan() && { model: aiBawaan().model, nama: AI[aiBawaan().provider]?.nama }, bot: await namaBot() }
+    if (!process.env.DATABASE_URL) return { akun: false, bawaan }
     const u = await user(req)
-    if (!u) return { akun: true, user: null }
+    if (!u) return { akun: true, user: null, bawaan }
     const [b] = await q('select data, rev from books where user_id = $1', [u.id])
-    return { akun: true, user: { name: u.name, email: u.email }, data: b?.data ?? null, rev: b?.rev ?? 0 }
+    return { akun: true, user: { name: u.name, email: u.email }, data: b?.data ?? null, rev: b?.rev ?? 0, bawaan }
   },
   'POST register': async (req, res) => {
     const b = await baca(req)
@@ -104,9 +106,16 @@ const RUTE = {
     if (!k) tolak(409, 'Data ini sudah diubah dari perangkat lain.')
     return { rev: k.rev }
   },
-  /** Meneruskan permintaan ke penyedia AI memakai kunci milik pengguna. Kunci tidak disimpan dan tidak dicatat. */
+  /** Meneruskan permintaan ke penyedia AI memakai kunci milik pengguna, atau kunci server bila provider 'laras'. Kunci tidak disimpan dan tidak dicatat. */
   'POST ai': async (req, res) => {
-    const b = await baca(req)
+    let b = await baca(req)
+    const bersama = b.provider === 'laras'
+    if (bersama) {
+      const a = aiBawaan() ?? tolak(503, 'Asisten AI belum aktif di server ini.')
+      if (b.daftar || !pesanSah(b.messages)) tolak(400, 'Permintaan ke asisten AI tidak bisa diproses.')
+      if (!await dalamKuota(q, `ai ${pengunjung(req)}`, 100) || !await dalamKuota(q, 'ai semua', Number(process.env.LARAS_AI_HARIAN) || 500)) tolak(429, 'Jatah asisten AI hari ini sudah habis. Pilih Mode statis atau coba lagi besok.')
+      b = { ...a, effort: 'low', messages: b.messages, stream: b.stream }
+    }
     const p = Object.hasOwn(AI, b.provider ?? '') ? AI[b.provider] : tolak(400, 'Penyedia AI tidak dikenal.')
     const key = teks(b.key)
     if (!/^[\x21-\x7e]{8,400}$/.test(key)) tolak(400, 'API key belum benar.')
@@ -120,7 +129,7 @@ const RUTE = {
       r = await fetch(daftar ? p.daftar ?? `${p.url}/models` : `${p.url}/chat/completions`, {
         method: daftar ? 'GET' : 'POST', signal: AbortSignal.any([putus.signal, AbortSignal.timeout(55_000)]),
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, ...(p.sesi ? { [p.sesi]: randomBytes(16).toString('hex') } : {}) },
-        ...(daftar ? {} : { body: JSON.stringify({ model: teks(b.model), messages: b.messages, max_tokens: 4000, ...effort, ...(alir && { stream: true }) }) }),
+        ...(daftar ? {} : { body: JSON.stringify({ model: teks(b.model), messages: b.messages, max_tokens: bersama ? 2000 : 4000, ...effort, ...(alir && { stream: true }) }) }),
       })
     } catch { tolak(504, `${p.nama} tidak menjawab. Coba lagi sebentar.`) }
     if (alir && r.ok && r.headers.get('content-type')?.includes('event-stream')) {
@@ -129,6 +138,10 @@ const RUTE = {
       return void res.end()
     }
     const j = await r.json().catch(() => null)
+    if (!r.ok && bersama) {
+      console.error('AI bawaan', r.status)
+      tolak(502, 'Asisten AI sedang tidak tersedia. Pilih Mode statis atau coba lagi nanti.')
+    }
     if (!r.ok) {
       const pesan = teks(j?.error?.message).slice(0, 200)
       tolak(r.status === 401 || r.status === 403 ? 400 : 502, r.status === 401 || r.status === 403 ? `${p.nama} menolak API key ini.${pesan ? ` ${pesan}` : ''}` : `${p.nama} gagal menjawab (${r.status}).${pesan ? ` ${pesan}` : ''}`)
@@ -136,6 +149,22 @@ const RUTE = {
     if (daftar) return { model: (Array.isArray(j?.data) ? j.data : []).map((m) => String(m.id)).slice(0, 500) }
     const isi = j?.choices?.[0]?.message?.content
     return { text: Array.isArray(isi) ? isi.map((x) => x.text ?? '').join('') : String(isi ?? '') }
+  },
+  /** Bot Telegram bawaan. Hanya melayani chat yang dihubungkan lewat kode acak dari LARAS. */
+  'POST telegram': async (req) => {
+    const b = await baca(req)
+    if (!process.env.LARAS_BOT_TOKEN) tolak(503, 'Bot Telegram belum aktif di server ini.')
+    try {
+      if (b.aksi === 'cari') return { chat: /^[a-f0-9]{32}$/.test(b.kode ?? '') ? await cari(b.kode) : tolak(400, 'Kode belum benar.') }
+      if (b.aksi === 'pesan') return { pesan: Array.isArray(b.chats) ? await pesan(b.chats.slice(0, 500)) : [] }
+      if (b.aksi !== 'kirim') tolak(400, 'Permintaan bot tidak dikenal.')
+      if (!berizin(b.chat)) tolak(403, 'Telegram ini belum terhubung. Hubungkan lagi lewat tautan Start.')
+      const isi = teks(b.teks)
+      if (!isi || isi.length > 4000) tolak(400, 'Pesan harus diisi, maksimal 4.000 huruf.')
+      if (!await dalamKuota(q, `bot ${pengunjung(req)}`, 200)) tolak(429, 'Jatah pesan hari ini sudah habis. Coba lagi besok.')
+      await kirimPesan(b.chat, isi)
+      return {}
+    } catch (e) { if (e instanceof Tolak || e.code) throw e; return tolak(502, e.message) }
   },
 }
 const RUTE_ME = (name, email, data, rev) => ({ akun: true, user: { name, email }, data, rev })
@@ -156,7 +185,7 @@ export async function handle(req, res) {
       try { asal = new URL(req.headers.origin).host } catch { /* tanpa Origin */ }
       if (asal !== (req.headers['x-forwarded-host'] ?? req.headers.host)) tolak(403, 'Permintaan ditolak.')
     }
-    if (nama !== 'me' && nama !== 'ai' && !process.env.DATABASE_URL) tolak(503, 'Fitur akun belum diaktifkan di server ini.')
+    if (!['me', 'ai', 'telegram'].includes(nama) && !process.env.DATABASE_URL) tolak(503, 'Fitur akun belum diaktifkan di server ini.')
     const hasil = await f(req, res)
     if (!res.writableEnded) kirim(200, hasil)
   } catch (e) {

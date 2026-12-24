@@ -12,12 +12,12 @@ export function Hubungkan({ bot, kode, untuk, onChat }) {
   useEffect(() => {
     let t, batal = false
     const cek = async () => {
-      try { const c = await cariChat(bot, kode); if (batal) return; setErr(null); if (c) return onChat(c); if (!untuk) { const m = await pesanMasuk(bot); if (!batal) setAda([...new Map(m.map((x) => [x.chat, { id: x.chat, nama: x.nama, lihat: x.id }])).values()].slice(-3)) } } catch (e) { if (batal) return; setErr(e.message) }
+      try { const c = await cariChat(bot, kode); if (batal) return; setErr(null); if (c) return onChat(c); if (!untuk && bot.token) { const m = await pesanMasuk(bot); if (!batal) setAda([...new Map(m.map((x) => [x.chat, { id: x.chat, nama: x.nama, lihat: x.id }])).values()].slice(-3)) } } catch (e) { if (batal) return; setErr(e.message) }
       t = setTimeout(cek, 3000)
     }
     cek()
     return () => { batal = true; clearTimeout(t) }
-  }, [bot.token, kode])
+  }, [bot.token, bot.server, kode])
   return (
     <div className="info">
       {ada.length > 0 && <><p>Sudah ada yang menekan Start. Pilih kalau ini kamu.</p><div className="actions">{ada.map((c) => <Btn key={c.id} kind="primary" onClick={() => onChat(c)}>Ini aku, {c.nama}</Btn>)}</div></>}
@@ -51,7 +51,7 @@ export function BotTelegram({ langsung }) {
     <Panel className="telegram" title="Bot Telegram" note="Untuk mengirim tagihan ke pelanggan langsung dari LARAS.">
       {bot ? <>
         <ul className="needs"><li><span>@{bot.username}<small>{bot.chat ? `Pesan uji dikirim ke ${bot.chat.nama}` : 'Belum tahu Telegram-mu yang mana'}</small></span><Tag>Terhubung</Tag>
-          <button type="button" className="link" onClick={() => { simpan(null); setMsg(null) }}>Lepas bot</button></li></ul>
+          {!bot.server && <button type="button" className="link" onClick={() => { simpan(null); setBot(botKu()); setMsg(null) }}>Lepas bot</button>}</li></ul>
         {bot.chat
           ? <div className="actions gap-top"><Btn kind="primary" disabled={sibuk} onClick={() => coba(() => kirimTelegram(bot, bot.chat, SAPA), 'Pesan uji terkirim. Cek Telegram-mu.')}><TelegramLogo size={18} aria-hidden="true" />Kirim pesan uji</Btn>
               <Btn onClick={() => { setKode(kodeBaru()); simpan({ ...bot, chat: undefined }) }}>Ganti penerima uji</Btn></div>
@@ -61,7 +61,7 @@ export function BotTelegram({ langsung }) {
         <div className="actions gap-top"><Btn kind="primary" type="submit" disabled={sibuk}>{sibuk ? 'Mencoba sambungan' : 'Hubungkan bot'}</Btn><a className="link" href="https://t.me/BotFather" target="_blank" rel="noreferrer">Buat bot di BotFather</a></div>
       </form>}
       <div role="status">{msg && <p className={msg.bad ? 'form-error' : 'info'}>{msg.text}</p>}</div>
-      <p className="note gap-top">Token disimpan di browser ini saja, tidak ikut di cadangan, dan tidak melewati server LARAS.</p>
+      {!bot?.server && <p className="note gap-top">Token disimpan di browser ini saja, tidak ikut di cadangan, dan tidak melewati server LARAS.</p>}
     </Panel>
   )
 }

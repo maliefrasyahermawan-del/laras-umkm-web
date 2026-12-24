@@ -20,3 +20,10 @@ create table if not exists books (
   rev int not null default 1,
   updated_at timestamptz not null default now()
 );
+-- Pemakaian AI dan bot bawaan per hari. kunci berisi hash alamat pengunjung, bukan alamatnya.
+create table if not exists kuota (
+  kunci text not null,
+  hari date not null default current_date,
+  n int not null default 1,
+  primary key (kunci, hari)
+);

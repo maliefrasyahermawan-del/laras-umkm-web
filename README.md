@@ -125,7 +125,7 @@ Satu akun dipakai untuk satu usaha. Kolom peran menjelaskan siapa yang memakai f
 | Backend | Node.js tanpa framework, pustaka `pg` |
 | Basis data | PostgreSQL untuk akun, localStorage untuk mode uji coba |
 | Baca foto | Tesseract.js di browser, atau model AI dengan API key pengguna |
-| Pesan pelanggan | Telegram Bot API dengan bot milik pengguna, dipanggil langsung dari browser |
+| Pesan pelanggan | Telegram Bot API dengan bot milik pengguna dari browser, atau bot bawaan lewat server |
 | Sumber data | Data simulasi tiga usaha contoh yang dibuat sendiri |
 | Hosting | Disiapkan untuk Vercel, belum dipublikasikan |
 
@@ -233,6 +233,8 @@ Tanpa bot pun asisten bisa dicoba lewat tombol **Coba sebagai pelanggan**.
 4. Saat memakai model AI, ringkasan usaha termasuk nama pelanggan dikirim ke penyedia yang dipilih. Halaman chat memberi tahu hal ini.
 5. Asisten pelanggan hanya mengirim percakapan, tagihan pelanggan itu, dan katalog ke penyedia AI. Modal, kas, dan data pelanggan lain tidak ikut.
 6. Token bot Telegram disimpan di browser pengguna, tidak melewati server LARAS, dan tidak ikut di cadangan.
+7. Server juga bisa menyediakan AI dan bot bawaan. Kuncinya hanya ada di variabel lingkungan server, tidak pernah dikirim ke browser atau masuk ke kode.
+8. AI bawaan dibatasi 100 permintaan per pengunjung dan 500 untuk semua orang setiap hari. Bot bawaan hanya bisa mengirim ke chat yang dihubungkan lewat kode acak.
 
 ## 6. Menjalankan Karya
 
@@ -250,6 +252,16 @@ Buka http://localhost:5173 atau alamat lain yang tampil di terminal. Mode uji co
 ```bash
 npm run db
 ```
+
+**Agar AI dan bot aktif untuk semua pengunjung**, isi variabel berikut di `.env`, atau di Environment Variables milik Vercel saat online.
+
+| Variabel | Isi |
+| --- | --- |
+| `LARAS_AI_KEY` | API key dari penyedia AI. Pakai kunci yang batas biayanya sudah diatur |
+| `LARAS_AI_PROVIDER` | `opendesign` (bawaan), `opencode`, atau `commandcode` |
+| `LARAS_AI_MODEL` | Nama model, bawaannya `deepseek-v4.1-flash` |
+| `LARAS_AI_HARIAN` | Batas permintaan AI per hari untuk semua orang, bawaannya 500 |
+| `LARAS_BOT_TOKEN` | Token bot Telegram dari BotFather |
 
 | Perintah | Kegunaan |
 | --- | --- |
@@ -277,7 +289,7 @@ Diuji pada 23 dan 24 Desember 2026 di browser berbasis Chromium.
 | Tampilan mobile | Antarmuka responsif | Tidak ada halaman yang meluap pada lebar 320 dan 390 | Lulus |
 | Chat dengan model AI | Jawaban muncul bertahap | Diuji dengan penyedia tiruan, belum dengan kunci asli | Belum |
 | Tagihan dan balasan lewat Telegram | Pesan sampai ke pelanggan | Diuji dengan Telegram tiruan, belum dengan bot asli | Belum |
-| `npm test` | Semua lolos | 30 dari 30 | Lulus |
+| `npm test` | Semua lolos | 31 dari 31 | Lulus |
 
 ### Batasan
 

@@ -125,7 +125,7 @@ export default function Chat() {
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); kirim(text) } }} />
           <div className="tulis-atur">
             {!model.length ? <span className="mode-statis">Mode statis</span> : <select aria-label="Model" value={pakai} disabled={jalan !== null} onChange={(e) => { const n = Number(e.target.value); setPakai(n); setEffort(model[n]?.effort ?? 'low') }}>
-              {model.map((m, i) => <option key={i} value={i}>{m.model}, {AI[m.provider]?.nama}</option>)}<option value={-1}>Mode statis, tanpa AI</option>
+              {model.map((m, i) => <option key={i} value={i}>{m.model}, {m.nama ?? AI[m.provider]?.nama}</option>)}<option value={-1}>Mode statis, tanpa AI</option>
             </select>}
             {cfg && <select aria-label="Tingkat berpikir" value={effort} disabled={jalan !== null} onChange={(e) => setEffort(e.target.value)}>{NALAR.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>}
             {jalan !== null
@@ -133,7 +133,7 @@ export default function Chat() {
               : <Btn kind="primary" type="submit" aria-label="Kirim" disabled={!text.trim()}><ArrowUp size={20} weight="bold" aria-hidden="true" /></Btn>}
           </div>
         </div>
-        <p className="note">{!model.length ? <>Dijawab oleh hitungan LARAS, bukan AI. <a className="link" href="#/pengaturan">Pasang model AI</a> untuk bertanya soal strategi.</> : cfg ? `Ringkasan catatanmu, termasuk nama pelanggan, dikirim ke ${AI[cfg.provider]?.nama}. Nomor telepon tidak ikut. Jawaban AI bisa keliru.` : 'Dihitung di perangkat ini. Tidak ada data yang dikirim.'}</p>
+        <p className="note">{!model.length ? <>Dijawab oleh hitungan LARAS, bukan AI. <a className="link" href="#/pengaturan">Pasang model AI</a> untuk bertanya soal strategi.</> : cfg ? `Ringkasan catatanmu, termasuk nama pelanggan, dikirim ke ${cfg.nama ?? AI[cfg.provider]?.nama}. Nomor telepon tidak ikut. Jawaban AI bisa keliru.` : 'Dihitung di perangkat ini. Tidak ada data yang dikirim.'}</p>
       </form>
     </div>
   )
